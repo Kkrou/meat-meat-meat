@@ -24,6 +24,8 @@ points = PackedVector3Array(-7.6269965, -6.885714, -1.8236163, -1.3101907, 7.114
 [node name="Circle" parent="." index="0" unique_id=1464208041]
 surface_material_override/0 = SubResource("StandardMaterial3D_vlqk5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1444683412]
-transform = Transform3D(0, 0.044461783, 0, -0.044461783, 0, 0, 0, 0, 0.044461783, -0.011823893, 0.24199587, 0.10376459)
+[node name="StaticBody3D" type="StaticBody3D" parent="Circle" index="0" unique_id=1383274751]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Circle/StaticBody3D" index="0" unique_id=1444683412]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_cl0k5")

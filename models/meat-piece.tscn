@@ -21,5 +21,7 @@ points = PackedVector3Array(10.627861, -3.006462, -17.08347, 10.248384, -4.57586
 [node name="Meat_piece_Meat_piece_mat_0" parent="Sketchfab_model/6b4671afa6904b60a80f1d90324d2fca_fbx/RootNode/Meat_piece" parent_id_path=PackedInt32Array(409832735) index="0" unique_id=918371659]
 surface_material_override/0 = SubResource("StandardMaterial3D_5vmpt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/6b4671afa6904b60a80f1d90324d2fca_fbx/RootNode/Meat_piece" parent_id_path=PackedInt32Array(409832735) index="1" unique_id=1097222365]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/6b4671afa6904b60a80f1d90324d2fca_fbx/RootNode/Meat_piece/Meat_piece_Meat_piece_mat_0" index="0" unique_id=805837446]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/6b4671afa6904b60a80f1d90324d2fca_fbx/RootNode/Meat_piece/Meat_piece_Meat_piece_mat_0/StaticBody3D" index="0" unique_id=1097222365]
 shape = SubResource("ConvexPolygonShape3D_brse7")

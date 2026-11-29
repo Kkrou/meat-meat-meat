@@ -120,6 +120,9 @@ ambient_light_sky_contribution = 0.1
 ambient_light_energy = 0.5
 tonemap_mode = 2
 ssao_enabled = true
+ssao_radius = 2.0
+ssao_intensity = 5.0
+ssao_light_affect = 0.1
 sdfgi_use_occlusion = true
 sdfgi_read_sky_light = false
 fog_enabled = true
@@ -387,6 +390,9 @@ transform = Transform3D(9.14261, -2.4464247, 3.2291965, -3.9564395, -3.6772802, 
 [node name="Intestines13" parent="Enviorment/organs" unique_id=1455950887 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(10.971131, -2.935709, 3.8750358, -2.3261497, 5.2290096, 10.547344, -4.268878, -10.394184, 4.211603, -396.7631, 4.6211824, 3.6453524)
 
+[node name="Intestines21" parent="Enviorment/organs" unique_id=1529555527 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(10.591456, 1.3391749, 5.4797506, -5.549789, 4.5616894, 9.612014, -1.0103959, -11.01806, 4.6455884, -391.8727, 1.9613419, 4.1089334)
+
 [node name="Intestines14" parent="Enviorment/organs" unique_id=1202647248 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(9.696027, -6.737985, -2.1416502, 6.692129, 7.573739, 6.469461, -2.2809024, -6.4216895, 9.877217, -396.7631, 4.6211824, 3.6453524)
 
@@ -626,10 +632,13 @@ mesh = SubResource("BoxMesh_h2yge")
 transform = Transform3D(29.999998, 0, 0, 0, -21.048548, 21.37658, 0, -21.37658, -21.048548, -410.6244, 5.784308, 4.001854)
 
 [node name="meat piece20" parent="Enviorment/Meat pieces" unique_id=1784721713 instance=ExtResource("9_kek77")]
-transform = Transform3D(18.153387, -1.302326, 23.848646, -23.632414, -5.3174086, 17.698418, 3.458799, -29.49625, -4.243538, -406.29077, 7.876848, 8.48896)
+transform = Transform3D(24.204517, -1.7364353, 31.79821, -31.509892, -7.089881, 23.597889, 4.611732, -39.32834, -5.6580515, -406.29077, 7.6423836, 8.48896)
 
 [node name="meat piece19" parent="Enviorment/Meat pieces" unique_id=162293749 instance=ExtResource("9_kek77")]
 transform = Transform3D(22.816936, -0.87848115, -19.458038, -5.5368933e-08, 29.96946, -1.3530453, 19.477863, 1.0290784, 22.793713, -393.94003, 0.28890276, -16.526384)
+
+[node name="meat piece21" parent="Enviorment/Meat pieces" unique_id=1569286511 instance=ExtResource("9_kek77")]
+transform = Transform3D(29.483522, -5.0411572, -2.3040621, 5.465171, 28.519226, 7.5355973, 0.9240601, -7.825604, 28.946611, -401.0055, 0.28890276, -18.745752)
 
 [node name="meat piece2" parent="Enviorment/Meat pieces" unique_id=2144998689 instance=ExtResource("9_kek77")]
 transform = Transform3D(29.999994, 0, 0, 0, 17.603886, -24.292025, 0, 24.292025, 17.603886, -186.53566, 24.476955, -33.07093)
@@ -830,6 +839,9 @@ transform = Transform3D(4.982771, 0.3697424, 0.18783462, -0.3931365, 4.932249, 0
 
 [node name="Sketchfab_Scene2" parent="." unique_id=2012203230 instance=ExtResource("11_vivmo")]
 transform = Transform3D(1.0724353, 0.010300875, 4.883623, 1.2038172, 4.845144, -0.27457547, -4.7329373, 1.2346908, 1.0367414, -399.9072, 4.819705, 3.5869331)
+
+[node name="Sketchfab_Scene5" parent="." unique_id=1969609855 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1.0724353, 0.010300864, 4.8836236, 2.1884806, -4.4708557, -0.47115698, 4.3658247, 2.2385998, -0.96344966, -393.14536, 2.8370972, 3.637761)
 
 [node name="Endtrigger" type="Area3D" parent="." unique_id=679198973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.197887, 0, 0)

@@ -20,5 +20,9 @@ points = PackedVector3Array(0.70622414, -1.0889509, 0.14373486, -1.1198925, -0.2
 [node name="hart_ZBrush_defualt_group_Heart Tex_0" parent="Sketchfab_model/15db5831532f4e549f3754b7e60321e4_fbx/RootNode/hart_ZBrush_defualt_group" parent_id_path=PackedInt32Array(1172397854) index="0" unique_id=1948030649]
 surface_material_override/0 = SubResource("StandardMaterial3D_han6u")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/15db5831532f4e549f3754b7e60321e4_fbx/RootNode/hart_ZBrush_defualt_group" parent_id_path=PackedInt32Array(1172397854) index="1" unique_id=978983884]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/15db5831532f4e549f3754b7e60321e4_fbx/RootNode/hart_ZBrush_defualt_group/hart_ZBrush_defualt_group_Heart Tex_0" index="0" unique_id=1766870131]
+transform = Transform3D(0.34920454, 0, 0, 0, 0.34920454, 5.6892652e-08, 0, -5.6892652e-08, 0.34920454, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/15db5831532f4e549f3754b7e60321e4_fbx/RootNode/hart_ZBrush_defualt_group/hart_ZBrush_defualt_group_Heart Tex_0/StaticBody3D" index="0" unique_id=978983884]
+transform = Transform3D(2.8636513, 0, 0, 0, 2.8636513, -4.665481e-07, 0, 4.665481e-07, 2.8636513, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_han6u")

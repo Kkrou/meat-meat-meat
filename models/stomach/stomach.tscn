@@ -16,5 +16,7 @@ points = PackedVector3Array(0.7340171, -0.323664, -0.02055706, -0.8090713, -0.36
 [node name="Mesh1_Mesh1_114_Material_001_0" parent="Sketchfab_model/72ddf342cfbf4f549337dc6896b85a6a_fbx/RootNode/Mesh1_Mesh1_114" parent_id_path=PackedInt32Array(1361277270) index="0" unique_id=1932761145]
 surface_material_override/0 = SubResource("StandardMaterial3D_388nn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/72ddf342cfbf4f549337dc6896b85a6a_fbx/RootNode/Mesh1_Mesh1_114" parent_id_path=PackedInt32Array(1361277270) index="1" unique_id=772559014]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/72ddf342cfbf4f549337dc6896b85a6a_fbx/RootNode/Mesh1_Mesh1_114/Mesh1_Mesh1_114_Material_001_0" index="0" unique_id=1781130313]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/72ddf342cfbf4f549337dc6896b85a6a_fbx/RootNode/Mesh1_Mesh1_114/Mesh1_Mesh1_114_Material_001_0/StaticBody3D" index="0" unique_id=772559014]
 shape = SubResource("ConvexPolygonShape3D_eeqir")
