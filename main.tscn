@@ -231,6 +231,15 @@ size = Vector3(292.4229, 100, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
 size = Vector3(1, 7, 30)
 
+[sub_resource type="LabelSettings" id="LabelSettings_074og"]
+font = ExtResource("14_vivmo")
+font_size = 36
+font_color = Color(1, 0, 0, 1)
+outline_size = 5
+outline_color = Color(0.3965911, 0.002923594, 3.8263947e-06, 1)
+shadow_size = 25
+shadow_color = Color(0, 0, 0, 0.7137255)
+
 [node name="Main" type="Node3D" unique_id=976627802]
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1097524623]
@@ -909,7 +918,7 @@ horizontal_alignment = 1
 [node name="Claw It Out Of You" type="Label" parent="Intro-Sequence" unique_id=45611179]
 layout_mode = 2
 text = "Claw It Out Of You"
-label_settings = ExtResource("7_272bh")
+label_settings = SubResource("LabelSettings_074og")
 horizontal_alignment = 1
 
 [node name="Blood" parent="." unique_id=2115697802 instance=ExtResource("18_074og")]
