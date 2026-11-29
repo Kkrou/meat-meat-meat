@@ -141,7 +141,8 @@ size = Vector3(14.336481, 60, 30.995087)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kek77"]
 albedo_texture = ExtResource("2_lquwl")
-metallic_specular = 0.0
+metallic_specular = 0.3
+roughness = 0.0
 roughness_texture = ExtResource("4_272bh")
 normal_enabled = true
 normal_texture = ExtResource("5_5vw27")
@@ -251,11 +252,11 @@ spot_attenuation = 2.0
 spot_angle = 60.0
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=1810623125]
-transform = Transform3D(-0.31376103, -0.11809464, 0.9421294, 0.29377186, 0.93147564, 0.2145952, -0.90291303, 0.3441027, -0.25756788, -386.48358, 5.0735064, -8.274387)
+transform = Transform3D(-0.22310379, -0.38436818, 0.89581573, 0.21203703, 0.8778393, 0.42946306, -0.9514543, 0.28576097, -0.11434898, -388.2423, 5.2715025, -6.2669597)
 light_color = Color(1, 0.6619029, 0.6108931, 1)
 light_energy = 18.0
 light_size = 0.5
-spot_range = 20.0
+spot_range = 25.0
 spot_attenuation = 2.0
 
 [node name="Enviorment" type="Node" parent="." unique_id=1013091573]
@@ -314,8 +315,14 @@ transform = Transform3D(-0.21126355, -9.088265, 4.166384, 6.8272514, 2.9132178, 
 [node name="Sketchfab_Scene16" parent="Enviorment/organs" unique_id=1458358441 instance=ExtResource("11_vivmo")]
 transform = Transform3D(5.743716, 7.807227, -2.4610815, 1.876616, -4.1822243, -8.887482, -7.9679375, 4.6428657, -3.867269, -162.8694, 31.009644, -29.688528)
 
+[node name="Sketchfab_Scene20" parent="Enviorment/organs" unique_id=1499646462 instance=ExtResource("11_vivmo")]
+transform = Transform3D(5.4569864, -7.079417, 4.483653, 1.8766159, -4.1822248, -8.887483, 8.166982, 5.6912956, -0.9536983, -162.8694, 28.329681, 8.408022)
+
+[node name="Sketchfab_Scene21" parent="Enviorment/organs" unique_id=666223107 instance=ExtResource("11_vivmo")]
+transform = Transform3D(-2.3458495, -1.4870532, 9.606543, 9.718415, -0.13284676, 2.3526056, -0.22222583, 9.887922, 1.4763466, -109.429825, 57.34469, 21.160942)
+
 [node name="Sketchfab_Scene17" parent="Enviorment/organs" unique_id=1678875761 instance=ExtResource("11_vivmo")]
-transform = Transform3D(-0.4569198, 9.472263, 3.1729207, 6.225588, -2.2139814, 7.5060244, 7.812381, 2.3182912, -5.79588, -130.12979, 51.614815, -22.23493)
+transform = Transform3D(-0.4569198, 9.472263, 3.1729207, 6.225588, -2.2139814, 7.5060244, 7.812381, 2.3182912, -5.79588, -130.12979, 53.846157, -26.114603)
 
 [node name="Sketchfab_Scene6" parent="Enviorment/organs" unique_id=1877164460 instance=ExtResource("11_vivmo")]
 transform = Transform3D(-1.8645823, 4.1985664, 8.882307, 5.747633, 7.7984505, -2.4796896, -7.9679375, 4.6428657, -3.867269, -270.47064, 13.291721, 17.670254)
@@ -347,6 +354,21 @@ transform = Transform3D(-25, 0, -3.774895e-06, 0, 25, 0, 3.774895e-06, 0, -25, -
 [node name="Intestines6" parent="Enviorment/organs" unique_id=90395755 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(-25, 0, -3.774895e-06, 2.6215039e-06, -17.988344, -17.361435, -2.7161645e-06, -17.361435, 17.988344, -96.301216, 87.87108, -17.595917)
 
+[node name="Intestines17" parent="Enviorment/organs" unique_id=2061063056 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(-22.688574, 7.291091, -7.554371, 2.621504e-06, -17.988344, -17.361435, -10.498978, -15.756248, 16.325195, -96.301216, 108.87445, -17.595917)
+
+[node name="Intestines18" parent="Enviorment/organs" unique_id=1304733621 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(-22.688574, 7.291091, -7.554371, 2.621504e-06, -17.988344, -17.361435, -10.498978, -15.756248, 16.325195, -96.301216, 120.269554, -11.722073)
+
+[node name="Intestines19" parent="Enviorment/organs" unique_id=478202412 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(-14.537716, -1.9573866, -20.244095, 11.448278, -21.354973, -6.156454, -16.810463, -12.850432, 13.314452, -88.273254, 139.70332, -13.234486)
+
+[node name="Intestines20" parent="Enviorment/organs" unique_id=410117275 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(3.795689, -24.709745, -0.14446026, 2.171066, 0.1878972, 24.904837, -24.614607, -3.793787, 2.1743877, -76.82419, 130.81046, 17.172527)
+
+[node name="Intestines16" parent="Enviorment/organs" unique_id=1803948525 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(-22.745953, -0.8135808, -10.342133, -2.960438e-07, -24.922998, 1.9606093, -10.3740835, 1.7838372, 22.675894, -96.301216, 80.722664, -18.121021)
+
 [node name="Intestines2" parent="Enviorment/organs" unique_id=1163305302 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(17.782255, 0, -2.7913034, 0, 17.999998, 0, 2.7913034, 0, 17.782255, -97.30759, 135.72537, 19.007523)
 
@@ -367,6 +389,9 @@ transform = Transform3D(24.697577, 2.2351742e-06, -3.8768113, -2.5690536, -18.72
 
 [node name="Intestines7" parent="Enviorment/organs" unique_id=1256127786 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(0.18520749, 2.6756256, -24.85572, 1.6198472, -24.805435, -2.658142, -24.946764, -1.5908042, -0.35713002, -88.7024, 109.60949, 15.59853)
+
+[node name="Intestines15" parent="Enviorment/organs" unique_id=1457184852 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(8.058888, -2.5757813, -23.52487, 1.5314944, -24.74261, 3.233763, -23.615845, -2.483546, -7.8181353, -98.17636, 94.56493, 15.936199)
 
 [node name="Intestines8" parent="Enviorment/organs" unique_id=401604659 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(0.18520749, 2.6756256, -24.85572, 1.6198472, -24.805435, -2.658142, -24.946764, -1.5908042, -0.35713002, -88.7024, 95.06807, -19.453396)
@@ -601,7 +626,7 @@ transform = Transform3D(22.816936, -0.87848115, -19.458038, -5.5368933e-08, 29.9
 transform = Transform3D(29.999994, 0, 0, 0, 17.603886, -24.292025, 0, 24.292025, 17.603886, -186.53566, 24.476955, -33.07093)
 
 [node name="meat piece12" parent="Enviorment/Meat pieces" unique_id=763110409 instance=ExtResource("9_kek77")]
-transform = Transform3D(-15.110676, -48.230953, -48.429764, -21.146664, 50.464577, -43.659412, 64.99605, 5.205784, -25.463976, -149.16801, 57.122036, -52.06134)
+transform = Transform3D(-15.110676, -48.230953, -48.429764, -21.146664, 50.464577, -43.659412, 64.99605, 5.205784, -25.463976, -146.73676, 57.853367, -52.06134)
 
 [node name="meat piece9" parent="Enviorment/Meat pieces" unique_id=318676703 instance=ExtResource("9_kek77")]
 transform = Transform3D(30.000002, 0, 0, 0, 25.107788, 16.419437, 0, -16.419437, 25.107788, -186.53566, 31.240437, 22.135138)
@@ -651,7 +676,10 @@ transform = Transform3D(164.4744, -27.911425, -110.313774, -1.0241462, 193.51906
 [node name="hearts" type="Node" parent="Enviorment" unique_id=895872931]
 
 [node name="Heart" parent="Enviorment/hearts" unique_id=1104504886 instance=ExtResource("10_4c57u")]
-transform = Transform3D(1, 0, 0, 0, 0.85688853, -0.5155018, 0, 0.5155018, 0.85688853, -317.21317, -0.58515215, 6.6373434)
+transform = Transform3D(1, 0, 0, 0, 0.5260952, 0.8504257, 0, -0.8504257, 0.5260952, -317.21317, -0.58515215, 10.614327)
+
+[node name="Heart25" parent="Enviorment/hearts" unique_id=315196979 instance=ExtResource("10_4c57u")]
+transform = Transform3D(-0.8252619, 0.49171525, -0.27777347, 0.56345224, 0.7502104, -0.34598616, 0.038261607, -0.44204152, -0.8961784, -320.21957, 1.7737265, 12.497422)
 
 [node name="Heart12" parent="Enviorment/hearts" unique_id=1937056544 instance=ExtResource("10_4c57u")]
 transform = Transform3D(15, 0, 0, 0, 12.853328, -7.732527, 0, 7.732527, 12.853328, -94.11689, -6.0508866, -194.23239)
@@ -677,7 +705,7 @@ transform = Transform3D(0.2942604, 1.1597097, -6.896991, 4.117457, 5.551256, 1.1
 [node name="Heart20" parent="Enviorment/hearts" unique_id=606308790 instance=ExtResource("10_4c57u")]
 transform = Transform3D(6.89727, -3.8965104, -6.1028557, 5.882079, 7.9303665, 1.5844269, 4.222412, -4.68257, 7.761752, -132.15372, 1.3439617, 150.3354)
 
-[node name="Heart21" parent="Enviorment/hearts" unique_id=315196979 instance=ExtResource("10_4c57u")]
+[node name="Heart21" parent="Enviorment/hearts" unique_id=968982111 instance=ExtResource("10_4c57u")]
 transform = Transform3D(5.9307284, 2.3481882, -7.7014613, 4.3076153, 7.155787, 5.499014, 6.80227, -6.578809, 3.2323956, -30.223015, -23.758821, 101.64725)
 
 [node name="Heart17" parent="Enviorment/hearts" unique_id=111401937 instance=ExtResource("10_4c57u")]
@@ -705,7 +733,7 @@ transform = Transform3D(2.4404662, -1.7023909, -0.38208216, 0.50957274, 0.067138
 transform = Transform3D(0.757508, -0.5055652, 0.41301996, 0, 0.6326648, 0.7744258, -0.6528259, -0.58663374, 0.47924864, -254.0632, 3.633884, 6.806637)
 
 [node name="Heart4" parent="Enviorment/hearts" unique_id=1374739650 instance=ExtResource("10_4c57u")]
-transform = Transform3D(-0.87207884, -1.6225929, 5.710224, 0.59862393, 5.718055, 1.7162402, -5.906024, 0.8191629, -0.66921234, -116.56781, 62.99083, -51.369133)
+transform = Transform3D(-0.87207884, -1.6225929, 5.710224, 0.59862393, 5.718055, 1.7162402, -5.906024, 0.8191629, -0.66921234, -111.28552, 62.99083, -48.042393)
 
 [node name="Heart5" parent="Enviorment/hearts" unique_id=1108083063 instance=ExtResource("10_4c57u")]
 transform = Transform3D(0.0855518, 0.01685214, 1.9980981, -1.368281, 1.4579656, 0.0462886, -1.4561894, -1.36896, 0.07389504, -196.31583, 36.97636, 32.13429)
