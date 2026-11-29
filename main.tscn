@@ -417,6 +417,21 @@ transform = Transform3D(3.1792572, -49.898468, 0.18656039, -0.7246816, 0.1407476
 [node name="Intestines10" parent="Enviorment/organs" unique_id=1512550215 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(-47.584892, -15.338152, -0.6465722, -0.7246816, 0.14074768, 49.99454, -15.33466, 47.589085, -0.35625404, 67.07368, -1.7743797, -163.83008)
 
+[node name="Sketchfab_Scene22" parent="Enviorment/organs" unique_id=678445991 instance=ExtResource("11_vivmo")]
+transform = Transform3D(3.352074, -3.672473, -0.52587676, -2.7959578, -2.9665987, 2.895152, -2.438488, -1.6468878, -4.0424666, -411.9077, -0.2815714, 1.7159529)
+
+[node name="Sketchfab_Scene23" parent="Enviorment/organs" unique_id=16805682 instance=ExtResource("11_vivmo")]
+transform = Transform3D(2.6176946, -4.2236185, -0.55562425, 3.1511214, 1.4809136, 3.5884976, -2.8667243, -2.2288866, 3.4371424, -415.54153, -0.6300869, -2.2175875)
+
+[node name="Sketchfab_Scene24" parent="Enviorment/organs" unique_id=1106338231 instance=ExtResource("11_vivmo")]
+transform = Transform3D(4.982771, 0.3697424, 0.18783462, -0.3931365, 4.932249, 0.71998644, -0.1320474, -0.7322741, 4.944324, -410.8589, 5.3876743, -7.8131995)
+
+[node name="Sketchfab_Scene25" parent="Enviorment/organs" unique_id=2012203230 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1.0724353, 0.010300875, 4.883623, 1.2038172, 4.845144, -0.27457547, -4.7329373, 1.2346908, 1.0367414, -399.9072, 4.819705, 3.5869331)
+
+[node name="Sketchfab_Scene26" parent="Enviorment/organs" unique_id=1969609855 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1.0724353, 0.010300864, 4.8836236, 2.1884806, -4.4708557, -0.47115698, 4.3658247, 2.2385998, -0.96344966, -393.14536, 2.8370972, 3.637761)
+
 [node name="meat-palaces" type="Node" parent="Enviorment" unique_id=1687437008]
 
 [node name="palace" type="StaticBody3D" parent="Enviorment/meat-palaces" unique_id=2117794034]
@@ -779,6 +794,9 @@ transform = Transform3D(1.7126311, -0.21146958, -2.4540117, 0.01938693, 2.989987
 [node name="fibre4" parent="Enviorment/Fibre" unique_id=2056430028 instance=ExtResource("4_yaehf")]
 transform = Transform3D(-0.28311366, 0.24486533, 2.9765558, 0.01938692, 2.9899883, -0.24412636, -2.9865482, -0.0038030408, -0.2837513, -405.98807, 1.7782567, -8.632499)
 
+[node name="fibre9" parent="Enviorment/Fibre" unique_id=1309310844 instance=ExtResource("4_yaehf")]
+transform = Transform3D(1.0342883, 0.22250111, 2.8072653, 0.019386917, 2.9899886, -0.24412638, -2.8160026, 0.10230708, 1.0293982, -405.82474, 1.2648475, -2.930562)
+
 [node name="fibre5" parent="Enviorment/Fibre" unique_id=775291177 instance=ExtResource("4_yaehf")]
 transform = Transform3D(-1.0393238, 0.23570634, 2.8043258, 0.019386915, 2.9899876, -0.2441263, -2.8141477, -0.066452965, -1.0373783, -405.98807, -3.0119922, -7.844774)
 
@@ -827,21 +845,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Crawl To The Hole"
 label_settings = ExtResource("7_272bh")
-
-[node name="Sketchfab_Scene" parent="." unique_id=678445991 instance=ExtResource("11_vivmo")]
-transform = Transform3D(3.352074, -3.672473, -0.52587676, -2.7959578, -2.9665987, 2.895152, -2.438488, -1.6468878, -4.0424666, -411.9077, -0.2815714, 1.7159529)
-
-[node name="Sketchfab_Scene3" parent="." unique_id=16805682 instance=ExtResource("11_vivmo")]
-transform = Transform3D(2.6176946, -4.2236185, -0.55562425, 3.1511214, 1.4809136, 3.5884976, -2.8667243, -2.2288866, 3.4371424, -415.54153, -0.6300869, -2.2175875)
-
-[node name="Sketchfab_Scene4" parent="." unique_id=1106338231 instance=ExtResource("11_vivmo")]
-transform = Transform3D(4.982771, 0.3697424, 0.18783462, -0.3931365, 4.932249, 0.71998644, -0.1320474, -0.7322741, 4.944324, -410.8589, 5.3876743, -7.8131995)
-
-[node name="Sketchfab_Scene2" parent="." unique_id=2012203230 instance=ExtResource("11_vivmo")]
-transform = Transform3D(1.0724353, 0.010300875, 4.883623, 1.2038172, 4.845144, -0.27457547, -4.7329373, 1.2346908, 1.0367414, -399.9072, 4.819705, 3.5869331)
-
-[node name="Sketchfab_Scene5" parent="." unique_id=1969609855 instance=ExtResource("11_vivmo")]
-transform = Transform3D(1.0724353, 0.010300864, 4.8836236, 2.1884806, -4.4708557, -0.47115698, 4.3658247, 2.2385998, -0.96344966, -393.14536, 2.8370972, 3.637761)
 
 [node name="Endtrigger" type="Area3D" parent="." unique_id=679198973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.197887, 0, 0)
