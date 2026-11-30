@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Cross on the Hill"
-run/main_scene="uid://cjibqe12ct4su"
+run/main_scene="uid://cpdacrdqaraix"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+SceneTransition="*uid://dx2lo0o0n7djt"
 
 [editor_plugins]
 
