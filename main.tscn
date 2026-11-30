@@ -1384,6 +1384,48 @@ stream = ExtResource("25_0odxb")
 volume_db = -27.0
 autoplay = true
 
+[node name="Why must I be alone?" type="Label" parent="." unique_id=1505438253]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"Why must I be alone?\""
+label_settings = ExtResource("7_272bh")
+
+[node name="Simply because i am different" type="Label" parent="." unique_id=598422639]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"Simply because I am different\""
+label_settings = ExtResource("7_272bh")
+
+[node name="How come i dont feel pain" type="Label" parent="." unique_id=1213892382]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"How come I dont feel  any pain\""
+label_settings = ExtResource("7_272bh")
+
+[node name="Even though my body twitches and writhes" type="Label" parent="." unique_id=2117229043]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"Even though my body twitches and writhes\""
+label_settings = ExtResource("7_272bh")
+
+[node name="I dont want to join them" type="Label" parent="." unique_id=2109129952]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"I don't want to join them\""
+label_settings = ExtResource("7_272bh")
+
+[node name="But its the only thing i can do" type="Label" parent="." unique_id=928602369]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"But it's the only thing I can do\""
+label_settings = ExtResource("7_272bh")
+
+[node name="My mind i clear" type="Label" parent="." unique_id=1521917037]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"My mind is clear\""
+label_settings = ExtResource("7_272bh")
+
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
 
