@@ -8,5 +8,5 @@ font_size = 66
 font_color = Color(0, 0, 0, 1)
 outline_size = 4
 outline_color = Color(0.4006977, 0.40069774, 0.40069756, 1)
-shadow_size = 35
+shadow_size = 30
 shadow_color = Color(0, 0, 0, 0.7137255)

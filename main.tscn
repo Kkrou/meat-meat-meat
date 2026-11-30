@@ -524,7 +524,7 @@ font_size = 66
 font_color = Color(0.8352941, 1, 1, 1)
 outline_size = 4
 outline_color = Color(0, 1, 1, 1)
-shadow_size = 35
+shadow_size = 30
 shadow_color = Color(1, 1, 1, 0.7137255)
 
 [node name="Main" type="Node3D" unique_id=976627802]
