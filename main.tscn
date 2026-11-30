@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://dxgx3lex645k" path="res://textures/meat/Meat_Raw_001_roughness.jpg" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="4_yaehf"]
 [ext_resource type="Texture2D" uid="uid://b3aakr7h00c42" path="res://textures/meat/Meat_Raw_001_normal.jpg" id="5_5vw27"]
-[ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="6_7mycd"]
 [ext_resource type="Shader" uid="uid://0c178m0yctv3" path="res://script/stylized-sky.gdshader" id="6_efxa6"]
 [ext_resource type="Script" uid="uid://duv1tbxivojvw" path="res://script/fade-in-out.gd" id="7_5vw27"]
 [ext_resource type="LabelSettings" uid="uid://dpfmepwt8njvy" path="res://fontsettings.tres" id="7_272bh"]
@@ -19,52 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://cf6m2lxan63ff" path="res://models/intestines/intestines.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://ctbqllbkn1eyk" path="res://bloodPF.tscn" id="18_074og"]
 [ext_resource type="PackedScene" uid="uid://bj5e1rgln50u3" path="res://blood-celingPF.tscn" id="19_cegan"]
-
-[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_ig7tw"]
-_shader_parameters = {
-&"bias_distance": null,
-&"blend_sharpness": null,
-&"depth_blur": null,
-&"distant_normal_scale": null,
-&"flat_terrain_normals": null,
-&"general_uniforms": null,
-&"ground_level": null,
-&"mipmap_bias": null,
-&"mipmaps": null,
-&"private": null,
-&"region_blend": null
-}
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
-transparency = 4
-cull_mode = 2
-vertex_color_use_as_albedo = true
-backlight_enabled = true
-backlight = Color(0.5, 0.5, 0.5, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 128.0
-distance_fade_max_distance = 96.0
-metadata/terrain3d_generated_material = true
-
-[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_h2yge"]
-generated_type = 1
-height_offset = 0.5
-density = 10.0
-material_override = SubResource("StandardMaterial3D_0xm2m")
-last_lod = 0
-last_shadow_lod = 0
-lod0_range = 128.0
-
-[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_272bh"]
-name = "Meat_Raw_001_roughness"
-albedo_texture = ExtResource("2_lquwl")
-normal_texture = ExtResource("6_7mycd")
-normal_depth = 2.0
-roughness = -1.0
-
-[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_1bvp3"]
-mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_h2yge")])
-texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_272bh")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_efxa6"]
 
@@ -248,8 +201,6 @@ shadow_color = Color(0, 0, 0, 0.7137255)
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1097524623]
 data_directory = "res://terrain-data"
-material = SubResource("Terrain3DMaterial_ig7tw")
-assets = SubResource("Terrain3DAssets_1bvp3")
 collision_mode = 3
 displacement_sharpness = 0.5
 top_level = true
@@ -967,10 +918,10 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805,
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
 fov = 70.0
 
-[node name="Node3D" parent="." unique_id=1653894015 instance=ExtResource("19_cegan")]
+[node name="Celing Blood PF" parent="." unique_id=1653894015 instance=ExtResource("19_cegan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.66296, 5.818252, -4.31464)
 
-[node name="GPUParticles3D" parent="Node3D" index="0" unique_id=1146607161]
+[node name="GPUParticles3D" parent="Celing Blood PF" index="0" unique_id=1146607161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635244)
 
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
@@ -978,4 +929,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635
 
 [editable path="Blood"]
 [editable path="CharacterBody3D"]
-[editable path="Node3D"]
+[editable path="Celing Blood PF"]
