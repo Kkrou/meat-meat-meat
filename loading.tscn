@@ -46,7 +46,8 @@ size = Vector2(1152, 648)
 [node name="loading" type="Node2D" unique_id=136357708]
 
 [node name="BGcolor" type="MeshInstance2D" parent="." unique_id=608114148]
-modulate = Color(0.35257247, 4.4220127e-07, 1.4439226e-07, 1)
+modulate = Color(0.3529412, 0, 0, 1)
+self_modulate = Color(0.9340804, 0.9340805, 0.93408036, 1)
 position = Vector2(268, 301)
 scale = Vector2(2, 2)
 mesh = SubResource("QuadMesh_xvgud")

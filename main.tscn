@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bhywtj4qkxsb1" path="res://models/meat-piece.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://bkr8ulearbmf4" path="res://models/heart.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://hcv50qfp55de" path="res://models/stomach/stomach.tscn" id="11_vivmo"]
-[ext_resource type="Script" uid="uid://6eueavqnlef2" path="res://area_3d.gd" id="13_w48qg"]
+[ext_resource type="Script" uid="uid://6eueavqnlef2" path="res://script/area_3d.gd" id="13_w48qg"]
 [ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="14_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cf6m2lxan63ff" path="res://models/intestines/intestines.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://ctbqllbkn1eyk" path="res://bloodPF.tscn" id="18_074og"]
