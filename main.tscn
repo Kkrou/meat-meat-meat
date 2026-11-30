@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cjibqe12ct4su"]
 
+[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://models/addons/terrain_3d/extras/shaders/M_ocean.tres" id="1_cegan"]
 [ext_resource type="PackedScene" uid="uid://sajcr155km6v" path="res://character_body_3d.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://r64b3vo0made" path="res://textures/meat/Meat_Raw_001_ambientOcclusion.jpg" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dxgx3lex645k" path="res://textures/meat/Meat_Raw_001_roughness.jpg" id="4_272bh"]
@@ -18,6 +20,54 @@
 [ext_resource type="PackedScene" uid="uid://cf6m2lxan63ff" path="res://models/intestines/intestines.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://ctbqllbkn1eyk" path="res://bloodPF.tscn" id="18_074og"]
 [ext_resource type="PackedScene" uid="uid://bj5e1rgln50u3" path="res://blood-celingPF.tscn" id="19_cegan"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_getpj"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ryguw"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_getpj")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_getpj"]
+name = "Meat_Raw_001_basecolor"
+albedo_texture = ExtResource("2_lquwl")
+normal_texture = ExtResource("2_82xsv")
+normal_depth = 2.0
+ao_strength = 1.0
+ao_light_affect = 1.0
+roughness = -1.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_d13ii"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ryguw")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_getpj")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_efxa6"]
 
@@ -201,8 +251,11 @@ shadow_color = Color(0, 0, 0, 0.7137255)
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1097524623]
 data_directory = "res://terrain-data"
+material = SubResource("Terrain3DMaterial_82xsv")
+assets = SubResource("Terrain3DAssets_d13ii")
 collision_mode = 3
 displacement_sharpness = 0.5
+ocean_material = ExtResource("1_cegan")
 top_level = true
 metadata/_edit_lock_ = true
 
