@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpdacrdqaraix"]
 
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="1_4gyfd"]
-[ext_resource type="Script" uid="uid://bw5dqybups6q5" path="res://buttons.gd" id="1_gck0f"]
+[ext_resource type="Script" uid="uid://bw5dqybups6q5" path="res://script/buttons.gd" id="1_gck0f"]
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_uq2ob"]
 [ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_46a5s"]
 [ext_resource type="Shader" uid="uid://0c178m0yctv3" path="res://script/stylized-sky.gdshader" id="4_cc6s4"]

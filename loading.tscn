@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cilxhubauxenb"]
 
 [ext_resource type="Texture2D" uid="uid://spmxfb75eykl" path="res://textures/Material.001_baseColor.png" id="1_ecfth"]
-[ext_resource type="Script" uid="uid://dli76nlnm7d3r" path="res://progress_bar.gd" id="1_gov4d"]
+[ext_resource type="Script" uid="uid://dli76nlnm7d3r" path="res://script/progress_bar.gd" id="1_gov4d"]
 [ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="1_pg7vo"]
 [ext_resource type="Shader" uid="uid://dl0ucwskv2ffj" path="res://script/pixel-art.gdshader" id="3_1l04a"]
 
