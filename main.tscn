@@ -1381,7 +1381,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
 shape = SubResource("BoxShape3D_a6jrf")
 
 [node name="Trigger2" type="Area3D" parent="." unique_id=1483577711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -289.79092, -0.14374161, -16.118303)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.33087, -0.14374161, -16.118303)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger2" unique_id=1778159680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.555176, 13.30525, 0)
