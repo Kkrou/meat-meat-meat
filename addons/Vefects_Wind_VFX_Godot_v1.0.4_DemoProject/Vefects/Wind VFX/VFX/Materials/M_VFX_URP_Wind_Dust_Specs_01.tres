@@ -1,0 +1,46 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dhmm0g3vgu1h4"]
+
+[ext_resource type="Shader" uid="uid://bcuriyjcpywwj" path="res://Vefects/Wind VFX/Shared/Shaders/SH_Vefects_URP_Wind_Dust_Specs_01_Unlit_Two_Sided.gdshader" id="1_37873"]
+[ext_resource type="Texture2D" uid="uid://cj1nb5uqbde85" path="res://Vefects/Wind VFX/VFX/Textures/LUTs/T_VFX_LUT_GS_01.tga" id="2_ad11b"]
+[ext_resource type="Texture2D" uid="uid://chrmcisiwbllm" path="res://Vefects/Wind VFX/VFX/Textures/Masks/T_VFX_Wind_Dust_Specs_01.tga" id="3_fcc43"]
+[ext_resource type="Texture2D" uid="uid://bj1112l8r326m" path="res://Vefects/Wind VFX/VFX/Textures/Noises/T_VFX_Noise_Perlin_03.tga" id="4_e9ae9"]
+[ext_resource type="Texture2D" uid="uid://ovu066ehqqhu" path="res://Vefects/Wind VFX/VFX/Textures/Masks/T_VFX_Cutout_RGB_Pack_02.tga" id="5_6fd10"]
+
+[resource]
+shader = ExtResource("1_37873")
+shader_parameter/emissive_mult = 1
+shader_parameter/lut = ExtResource("2_ad11b")
+shader_parameter/lut_sampling = Vector3i(1, 1, 1)
+shader_parameter/lut_range = 1
+shader_parameter/lut_offset = 0
+shader_parameter/lut_pan = 0
+shader_parameter/lut_erosion = 0
+shader_parameter/ero_ss_smoothness = 1
+shader_parameter/main_texture = ExtResource("3_fcc43")
+shader_parameter/main_texture_sampling = Vector3i(0, 0, 0)
+shader_parameter/uv_pan = Vector4(0.2, -0.05, 0, 0)
+shader_parameter/uv_scale = Vector4(1, 1, 0, 0)
+shader_parameter/uvd_pan = Vector4(-0.1, 0.05, 0, 0)
+shader_parameter/uvd_texture = ExtResource("4_e9ae9")
+shader_parameter/uvd_texture_sampling = Vector3i(0, 0, 0)
+shader_parameter/uvd_scale = Vector4(1, 1, 0, 0)
+shader_parameter/uvd_scale_uniform = 1
+shader_parameter/uvd_speed = 1
+shader_parameter/uvd_strength = 0.5
+shader_parameter/uvdcbs_bias = -0.5
+shader_parameter/uvdcbs_scale = 2
+shader_parameter/uvd_lerp = 0.1
+shader_parameter/cutout = ExtResource("5_6fd10")
+shader_parameter/cutout_sampling = Vector3i(0, 0, 0)
+shader_parameter/cutout_st = Vector4(1, 1, 0, 0)
+shader_parameter/cutout_rgba_select = Vector4(0, 1, 0, 0)
+shader_parameter/cutout_ero = 0
+shader_parameter/cutout_ero_ss_smoothness = 0.1
+shader_parameter/camera_depth_fade_length = 3
+shader_parameter/camera_depth_fade_offset = 0
+shader_parameter/depth_fade = 0.1
+shader_parameter/cull1 = 0
+shader_parameter/src1 = 5
+shader_parameter/dst1 = 10
+shader_parameter/z_write1 = 0
+shader_parameter/z_test1 = 2

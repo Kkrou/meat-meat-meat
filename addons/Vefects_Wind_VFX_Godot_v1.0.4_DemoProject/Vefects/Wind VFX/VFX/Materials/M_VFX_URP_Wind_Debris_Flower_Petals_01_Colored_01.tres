@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://h2xheeougqu6"]
+
+[ext_resource type="Shader" uid="uid://cylnob5f27pee" path="res://Vefects/Wind VFX/Shared/Shaders/SH_Vefects_URP_Particles_Colored_01_Two_Sided.gdshader" id="1_8924e"]
+[ext_resource type="Texture2D" uid="uid://dhnikp2263dyo" path="res://Vefects/Wind VFX/VFX/Textures/Debris/T_VFX_Wind_Debris_Petals_Color_01_HD.tga" id="2_41e2f"]
+[ext_resource type="Texture2D" uid="uid://dnpu825jgp1n0" path="res://Vefects/Wind VFX/VFX/Textures/Noises/T_VFX_Noise_Perlin_02.tga" id="3_e851e"]
+[ext_resource type="Texture2D" uid="uid://bmyebyxgpe1l6" path="res://Vefects/Wind VFX/VFX/Textures/Debris/T_VFX_Wind_Debris_Petals_Color_01_HD_Mask.tga" id="4_18eba"]
+
+[resource]
+shader = ExtResource("1_8924e")
+shader_parameter/main_texture = ExtResource("2_41e2f")
+shader_parameter/main_texture_sampling = Vector3i(1, 1, 1)
+shader_parameter/main_texture_st = Vector4(1, 1, 0, 0)
+shader_parameter/tint = Color(1, 1, 1, 0)
+shader_parameter/emission_intensity = 1
+shader_parameter/uv_pan = Vector4(0, 0, 0, 0)
+shader_parameter/uv_scale = Vector4(1, 1, 0, 0)
+shader_parameter/main_texture1 = ExtResource("3_e851e")
+shader_parameter/main_texture1_sampling = Vector3i(0, 0, 0)
+shader_parameter/main_texture1_st = Vector4(1, 1, 0, 0)
+shader_parameter/uvd_pan = Vector4(-0.1, 0.013, 0, 0)
+shader_parameter/uvd_scale = Vector4(0.333, 0.5, 0, 0)
+shader_parameter/uvd_lerp = 0.02
+shader_parameter/mask_texture = ExtResource("4_18eba")
+shader_parameter/mask_texture_sampling = Vector3i(1, 1, 0)
+shader_parameter/depth_fade = 0
+shader_parameter/camera_depth_fade_length = 0.01
+shader_parameter/camera_depth_fade_offset = 0
+shader_parameter/cull1 = 0
+shader_parameter/src1 = 5
+shader_parameter/dst1 = 10
+shader_parameter/z_write1 = 0
+shader_parameter/z_test1 = 2

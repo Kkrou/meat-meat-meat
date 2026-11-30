@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dqs23v67hodtf"]
+
+[ext_resource type="Shader" uid="uid://cnyx2m2675bnw" path="res://Vefects/Wind VFX/Demo/Resources/Shaders/SH_VFX_URP_Lit_Simple.gdshader" id="1_4901b"]
+[ext_resource type="Texture2D" uid="uid://dt80dkgvhp5sy" path="res://Vefects/Wind VFX/Demo/Resources/Textures/T_VFX_Lush_HDRI_01_R_225.hdr" id="2_7d97e"]
+
+[resource]
+shader = ExtResource("1_4901b")
+shader_parameter/base_color = Vector3(1, 1, 1)
+shader_parameter/metallic = 0
+shader_parameter/smoothness = 0.4472136
+shader_parameter/urp_reflection = ExtResource("2_7d97e")
+shader_parameter/urp_reflection_intensity = 1.333
+shader_parameter/urp_reflection_lod_offset = -0.5931094

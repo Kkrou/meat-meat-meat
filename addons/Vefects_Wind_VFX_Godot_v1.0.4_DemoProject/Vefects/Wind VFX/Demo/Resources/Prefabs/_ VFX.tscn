@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cr3x1pqcqecbc"]
+
+[ext_resource type="PackedScene" uid="uid://c5vqet5ji5uib" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Flows_02_Fast.tscn" id="1_505ca"]
+[ext_resource type="PackedScene" uid="uid://ctax2hx7qmb0f" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_01_Colored_Closer.tscn" id="2_6a0f7"]
+[ext_resource type="PackedScene" uid="uid://dw6g6f4h47nyd" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_01_Colored.tscn" id="3_85623"]
+[ext_resource type="PackedScene" uid="uid://chunmd5rkboas" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Dust_Specs_01.tscn" id="4_d0d82"]
+[ext_resource type="PackedScene" uid="uid://5etdno5dqjpo" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_01_Colored_Extreme.tscn" id="5_6900a"]
+[ext_resource type="PackedScene" uid="uid://cwgd3pdpuimsr" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Flower_Petals_01_Colored_Closer.tscn" id="6_d4506"]
+[ext_resource type="PackedScene" uid="uid://cxdght3u85tmb" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_01.tscn" id="7_146bc"]
+[ext_resource type="PackedScene" uid="uid://d3huhck41aj4r" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Grass_Blades_01.tscn" id="8_fdad6"]
+[ext_resource type="PackedScene" uid="uid://ddxssw72dj275" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Flows_Trails_01.tscn" id="9_63bb9"]
+[ext_resource type="PackedScene" uid="uid://it34du6dblk6" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Flows_01.tscn" id="10_4bb96"]
+[ext_resource type="PackedScene" uid="uid://dlnobpy243fgd" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_02_Colored_Closer.tscn" id="11_77cf0"]
+[ext_resource type="PackedScene" uid="uid://lbay03ug8j07" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Flows_Trails_02_Fast.tscn" id="12_ec9cb"]
+[ext_resource type="PackedScene" uid="uid://dhjyk5hikf31a" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Flower_Petals_02_Colored_Closer.tscn" id="13_e20eb"]
+[ext_resource type="PackedScene" uid="uid://crodst3sxdpp8" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Tree_Leaves_03_Colored_Closer.tscn" id="14_abace"]
+[ext_resource type="PackedScene" uid="uid://6fso4bn3ebvo" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Debris_Flower_Petals_01_Colored.tscn" id="15_32df7"]
+
+[node name="_ VFX" type="Node3D"]
+
+[node name="VFX_Wind_Flows_02_Fast" parent="." instance=ExtResource("1_505ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 0)
+
+[node name="VFX_Wind_Debris_Tree_Leaves_01_Colored_Closer" parent="." instance=ExtResource("2_6a0f7")]
+
+[node name="VFX_Wind_Debris_Tree_Leaves_01_Colored" parent="." instance=ExtResource("3_85623")]
+
+[node name="VFX_Wind_Dust_Specs_01" parent="." instance=ExtResource("4_d0d82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 0, 0)
+
+[node name="VFX_Wind_Debris_Tree_Leaves_01_Colored_Extreme" parent="." instance=ExtResource("5_6900a")]
+
+[node name="VFX_Wind_Debris_Flower_Petals_01_Colored_Closer" parent="." instance=ExtResource("6_d4506")]
+
+[node name="VFX_Wind_Debris_Tree_Leaves_01" parent="." instance=ExtResource("7_146bc")]
+
+[node name="VFX_Wind_Debris_Grass_Blades_01" parent="." instance=ExtResource("8_fdad6")]
+
+[node name="VFX_Wind_Flows_Trails_01" parent="." instance=ExtResource("9_63bb9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
+
+[node name="VFX_Wind_Flows_01" parent="." instance=ExtResource("10_4bb96")]
+
+[node name="VFX_Wind_Debris_Tree_Leaves_02_Colored_Closer" parent="." instance=ExtResource("11_77cf0")]
+
+[node name="VFX_Wind_Flows_Trails_02_Fast" parent="." instance=ExtResource("12_ec9cb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 0, 0)
+
+[node name="VFX_Wind_Debris_Flower_Petals_02_Colored_Closer" parent="." instance=ExtResource("13_e20eb")]
+
+[node name="VFX_Wind_Debris_Tree_Leaves_03_Colored_Closer" parent="." instance=ExtResource("14_abace")]
+
+[node name="VFX_Wind_Debris_Flower_Petals_01_Colored" parent="." instance=ExtResource("15_32df7")]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cmh10cgau7cob"]
+
+[ext_resource type="PackedScene" uid="uid://cvd0huld5q524" path="res://Vefects/Wind VFX/Demo/Resources/VFX_Demo_Environment.tscn" id="1_ba743"]
+[ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="2_dbe31"]
+[ext_resource type="PackedScene" uid="uid://b8ihfo8ivcg68" path="res://Vefects/Wind VFX/Demo/Resources/Meshes/SM_Vefects_Vexa_Unity_01.tscn" id="3_3fcb3"]
+[ext_resource type="PackedScene" uid="uid://cr3x1pqcqecbc" path="res://Vefects/Wind VFX/Demo/Resources/Prefabs/_ VFX.tscn" id="4_a7d8a"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_19823"]
+loop = true
+fade_time = 0.0
+stream_count = 1
+stream_0 = ExtResource("2_dbe31")
+
+[node name="Wind VFX URP" type="Node3D"]
+
+[node name="VFX_Demo_Environment" parent="." instance=ExtResource("1_ba743")]
+
+[node name="_ SFX" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamPlaylist_19823")
+autoplay = true
+
+[node name="_ Post" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="_ Post"]
+transform = Transform3D(-0.707107, -0.2418447, 0.6644631, 0.0, 0.9396926, 0.3420201, -0.7071068, 0.2418447, -0.6644633, 2.5, 2.5, -2.5)
+fov = 60
+near = 0.3
+far = 1000
+current = true
+
+[node name="_ Vexa" type="Node3D" parent="."]
+
+[node name="SM_Vefects_Vexa_Unity_01" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="SM_Vefects_Vexa_Unity_01 (2)" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -200, 0, 0)
+
+[node name="SM_Vefects_Vexa_Unity_01 (4)" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -400, 0, 0)
+
+[node name="SM_Vefects_Vexa_Unity_01 (5)" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -500, 0, 0)
+
+[node name="SM_Vefects_Vexa_Unity_01 (3)" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -300, 0, 0)
+
+[node name="SM_Vefects_Vexa_Unity_01 (1)" parent="_ Vexa" instance=ExtResource("3_3fcb3")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -100, 0, 0)
+
+[node name="_ VFX" parent="." instance=ExtResource("4_a7d8a")]

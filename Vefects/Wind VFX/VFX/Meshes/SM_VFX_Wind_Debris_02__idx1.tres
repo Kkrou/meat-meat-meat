@@ -1,0 +1,15 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://cxis4i21td8ea"]
+
+[resource]
+resource_name = "SM_VFX_Wind_Debris_02"
+_surfaces = [{
+"aabb": AABB(-1, -1, -0.29999998, 2, 2, 0.29999998),
+"attribute_data": PackedByteArray("/f//PgAAgD8AAIA/AAAAAAAAAAAAAIA/AACAPwAAAAAAAAAAAwAAPwAAgD8AAAAA/f//PgMAAD8AAIA/AAAAAPv/fz8AAIA/AACAPwAAAAAAAAAAlb9WNAAAgD8AAAAA//9/PwMAAD8AAIA/AAAAAP3//z6Vv1Y0AACAPwAAAAD//38/lb/WNAAAgD8AAAAA"),
+"format": 34359742519,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAAAAMAAwACAAUABAADAAYAAwAFAAcABgADAAcABgAHAAgA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("AACAv/Tr0TKZmRm+AACAvwAAgD+ZmZm+AAAAgAAAgD+ZmRm+AAAAgAAAAAAAAAAAAACAv/7/f7+ZmZm+AACAPwAAgD+ZmZm+AAAAgAAAgL+ZmRm+AACAP/Tr0TKZmRm+AACAP/7/f7+ZmZm+TW//f/9/AIA6ccSO/39YiP9/sZD/f1iI/3//f/9/AIA6cTpxsZAAgMSOxI7/f1iI/39Nb7GQAICxkP9//38AgMSOOnGxkACA")
+}]

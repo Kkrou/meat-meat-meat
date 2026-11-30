@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bixskcfrdb1xv"]
+
+[ext_resource type="Script" uid="uid://3fchvu08mjpn" path="res://Vefects/Wind VFX/Demo/VFX_Demo.gd" id="1_2997d"]
+[ext_resource type="PackedScene" uid="uid://cvd0huld5q524" path="res://Vefects/Wind VFX/Demo/Resources/VFX_Demo_Environment.tscn" id="2_58e01"]
+[ext_resource type="PackedScene" uid="uid://b8ihfo8ivcg68" path="res://Vefects/Wind VFX/Demo/Resources/Meshes/SM_Vefects_Vexa_Unity_01.tscn" id="3_936a8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cea90"]
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="VFX_Demo" type="Node3D"]
+script = ExtResource("1_2997d")
+
+[node name="Environment" parent="." instance=ExtResource("2_58e01")]
+
+[node name="SM_Vefects_Vexa_Unity_01" parent="." instance=ExtResource("3_936a8")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 60.0
+near = 0.05
+far = 2000.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1200.0
+offset_bottom = 90.0
+label_settings = SubResource("LabelSettings_cea90")

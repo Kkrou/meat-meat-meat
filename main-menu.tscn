@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cpdacrdqaraix"]
+[gd_scene format=4 uid="uid://cpdacrdqaraix"]
 
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="1_4gyfd"]
 [ext_resource type="Script" uid="uid://bw5dqybups6q5" path="res://script/buttons.gd" id="1_gck0f"]
@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://bhywtj4qkxsb1" path="res://models/meat-piece.tscn" id="11_eimum"]
 [ext_resource type="PackedScene" uid="uid://bkr8ulearbmf4" path="res://models/heart.tscn" id="12_gxuqt"]
 [ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="13_63kaq"]
+[ext_resource type="PackedScene" uid="uid://it34du6dblk6" path="res://Vefects/Wind VFX/VFX/Particles/VFX_Wind_Flows_01.tscn" id="13_if514"]
+[ext_resource type="Material" uid="uid://l2a8l8kpukhn" path="res://Vefects/Wind VFX/VFX/Materials/M_VFX_URP_Wind_Flows_01_Unlit.tres" id="14_crh45"]
+[ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="15_87lju"]
+[ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="16_a73mu"]
 [ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="16_xatgx"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
@@ -190,6 +194,214 @@ shader_parameter/range_per_color = 12
 size = Vector2(1152, 648)
 center_offset = Vector3(625, 324, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cd976"]
+shader = ExtResource("15_87lju")
+shader_parameter/looping = true
+shader_parameter/duration = 1.0
+shader_parameter/unity_duration = 1.0
+shader_parameter/world_space = true
+shader_parameter/simulation_speed = 1.0
+shader_parameter/start_delay = 0.0
+shader_parameter/start_lifetime = Vector4(3, 10, 7, 0)
+shader_parameter/start_lifetime_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_speed = Vector4(3, 5, 0, 0)
+shader_parameter/start_speed_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_size_3d = true
+shader_parameter/start_size_x = Vector4(3, 7, 10, 0)
+shader_parameter/start_size_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_size_y = Vector4(3, 1, 2, 0)
+shader_parameter/start_size_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_size_z = Vector4(3, 5, 20, 0)
+shader_parameter/start_size_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_rotation_3d = true
+shader_parameter/start_rotation_x = Vector4(3, -0.7853981, 0.7853981, 0)
+shader_parameter/start_rotation_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_rotation_y = Vector4(3, 1.5707963, 1.5707963, 0)
+shader_parameter/start_rotation_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_rotation = Vector4(3, 0, 0, 0)
+shader_parameter/start_rotation_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/flip_rotation = 0.0
+shader_parameter/start_color_mode = 2
+shader_parameter/start_color_a = Vector4(0.887436, 0.9104437, 0.913, 0.0509804)
+shader_parameter/start_color_b = Vector4(0.9479245, 0.9559748, 0.96, 0.1294118)
+shader_parameter/start_color_gradient_a = Vector4i(0, 0, 0, 0)
+shader_parameter/start_color_gradient_b = Vector4i(0, 0, 0, 0)
+shader_parameter/gravity = Vector3(0, -9.81, 0)
+shader_parameter/gravity_modifier = Vector4(0, 0, 0, 0)
+shader_parameter/gravity_modifier_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/scaling_mode = 0
+shader_parameter/own_scale = Vector3(1, 1, 1)
+shader_parameter/slots_per_cycle = 1200
+shader_parameter/burst_slots = 18
+shader_parameter/rate_over_time = 0.0
+shader_parameter/rate_count = 0
+shader_parameter/rate_first = 0
+shader_parameter/rate_step = 1
+shader_parameter/total_slots = 2400
+shader_parameter/cycle_groups = 2
+shader_parameter/burst_slot = PackedVector4Array(0, 1, 1, 1, 0.3345, 1, 1, 1, 0.676, 1, 1, 1, 1.032, 1, 1, 1, 1.411, 1, 1, 1, 1.827, 1, 1, 1, 2.302, 1, 1, 1, 2.8805, 1, 1, 1, 3.6805, 1, 1, 1, 5.08, 1, 1, 1, 6.428, 1, 1, 1, 7.203, 1, 1, 1, 7.7695, 1, 1, 1, 8.237, 1, 1, 1, 8.648, 1, 1, 1, 9.024, 1, 1, 1, 9.3775, 1, 1, 1, 9.7175, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1)
+shader_parameter/burst_rank = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/burst_grid_slot = PackedInt32Array(0, 40, 81, 123, 169, 219, 276, 345, 441, 609, 771, 864, 932, 988, 1037, 1082, 1125, 1166, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+shader_parameter/burst_seed = 317384
+shader_parameter/sub_emit_type = 0
+shader_parameter/sub_emit_count = 0
+shader_parameter/sub_emit_count_min = 0
+shader_parameter/draw_hidden = false
+shader_parameter/sub_emitter_child = false
+shader_parameter/distance_trail = false
+shader_parameter/sub_inherit = 0
+shader_parameter/sub_emulated = false
+shader_parameter/emitter_path = false
+shader_parameter/emitter_path_length = 1.0
+shader_parameter/emitter_path_x = Vector4i(0, 0, 0, 0)
+shader_parameter/emitter_path_y = Vector4i(0, 0, 0, 0)
+shader_parameter/emitter_path_z = Vector4i(0, 0, 0, 0)
+shader_parameter/sub_parent_from_child = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/sub_parent_rotation = Vector4(0, 0, 0, 0)
+shader_parameter/sub_parent_rotation_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/shape_type = 5
+shader_parameter/shape_radius = 1.0
+shader_parameter/shape_radius_thickness = 1.0
+shader_parameter/shape_angle = 25.0
+shader_parameter/shape_arc = 360.0
+shader_parameter/shape_arc_mode = 0
+shader_parameter/shape_arc_spread = 0.0
+shader_parameter/shape_length = 5.0
+shader_parameter/shape_donut_radius = 0.2
+shader_parameter/shape_position = Vector3(0, 10, 0)
+shader_parameter/shape_rotation = Vector3(0, 0, 0)
+shader_parameter/shape_scale = Vector3(100, 20, 100)
+shader_parameter/shape_random_direction = 0.0
+shader_parameter/shape_spherical_direction = 0.0
+shader_parameter/shape_random_position = 0.0
+shader_parameter/shape_align_to_direction = false
+shader_parameter/shape_mesh_count = 0
+shader_parameter/velocity_over_lifetime = true
+shader_parameter/velocity_world = false
+shader_parameter/velocity_x = Vector4(0, 0, 0, 0)
+shader_parameter/velocity_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/velocity_y = Vector4(0, -0.05, 0, 0)
+shader_parameter/velocity_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/velocity_z = Vector4(0, 0, 0, 0)
+shader_parameter/velocity_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/velocity_speed_modifier = Vector4(0, 1, 1, 0)
+shader_parameter/velocity_speed_modifier_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/velocity_orbital = false
+shader_parameter/orbital_x = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/orbital_y = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/orbital_z = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/orbital_offset_x = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_offset_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/orbital_offset_y = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_offset_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/orbital_offset_z = Vector4(0, 0, 0, 0)
+shader_parameter/orbital_offset_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/radial = Vector4(0, 0, 0, 0)
+shader_parameter/radial_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise = false
+shader_parameter/noise_separate_axes = false
+shader_parameter/noise_strength_x = Vector4(0, 0, 0, 0)
+shader_parameter/noise_strength_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise_strength_y = Vector4(0, 0, 0, 0)
+shader_parameter/noise_strength_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise_strength_z = Vector4(0, 0, 0, 0)
+shader_parameter/noise_strength_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise_frequency = 0.5
+shader_parameter/noise_scroll_speed = Vector4(0, 0, 0, 0)
+shader_parameter/noise_scroll_speed_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise_position_amount = Vector4(0, 1, 1, 0)
+shader_parameter/noise_position_amount_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/noise_octaves = 1
+shader_parameter/noise_octave_multiplier = 0.5
+shader_parameter/noise_octave_scale = 2.0
+shader_parameter/noise_velocity_scale = 1.0
+shader_parameter/noise_seed = 0
+shader_parameter/collision = false
+shader_parameter/collision_bounce = Vector4(0, 1, 1, 0)
+shader_parameter/collision_bounce_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/collision_dampen = Vector4(0, 0, 0, 0)
+shader_parameter/collision_dampen_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/collision_lifetime_loss = Vector4(0, 0, 0, 0)
+shader_parameter/collision_lifetime_loss_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/force_over_lifetime = false
+shader_parameter/force_world = false
+shader_parameter/force_x = Vector4(0, 0, 0, 0)
+shader_parameter/force_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/force_y = Vector4(0, 0, 0, 0)
+shader_parameter/force_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/force_z = Vector4(0, 0, 0, 0)
+shader_parameter/force_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/limit_velocity = false
+shader_parameter/limit_magnitude = Vector4(0, 1, 1, 0)
+shader_parameter/limit_magnitude_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/limit_dampen = 0.0
+shader_parameter/limit_drag = Vector4(0, 0, 0, 0)
+shader_parameter/limit_drag_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/limit_drag_by_size = false
+shader_parameter/limit_drag_by_speed = false
+shader_parameter/rotation_over_lifetime = true
+shader_parameter/rotation_separate_axes = true
+shader_parameter/rotation_x = Vector4(3, -0.1745329, 0.1745329, 0)
+shader_parameter/rotation_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/rotation_y = Vector4(3, 0, 0, 0)
+shader_parameter/rotation_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/rotation_z = Vector4(3, 0, 0, 0)
+shader_parameter/rotation_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/rotation_by_speed = false
+shader_parameter/rotation_by_speed_z = Vector4(0, 0, 0, 0)
+shader_parameter/rotation_by_speed_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/rotation_by_speed_range = Vector2(0, 1)
+shader_parameter/texture_sheet = false
+shader_parameter/flipbook_tiles = Vector2i(1, 1)
+shader_parameter/sheet_animation = 0
+shader_parameter/sheet_row = 0
+shader_parameter/frame_over_time = Vector4(1, 1, 1, 0)
+shader_parameter/frame_over_time_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/start_frame = Vector4(0, 0, 0, 0)
+shader_parameter/start_frame_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/sheet_cycles = 1.0
+shader_parameter/renderer_mode = 4
+shader_parameter/render_alignment = 2
+shader_parameter/length_scale = 2.0
+shader_parameter/velocity_scale = 0.0
+shader_parameter/flip = Vector3(0, 0, 0)
+shader_parameter/mesh_count = 1
+shader_parameter/trail = false
+shader_parameter/trail_lifetime = Vector4(0, 1, 1, 0)
+shader_parameter/trail_lifetime_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/color_over_lifetime = true
+shader_parameter/color_mode = 1
+shader_parameter/color_gradient_a = Vector4i(0, 2, 2, 3)
+shader_parameter/color_gradient_b = Vector4i(0, 0, 0, 0)
+shader_parameter/size_over_lifetime = false
+shader_parameter/size_separate_axes = false
+shader_parameter/size_x = Vector4(0, 1, 1, 0)
+shader_parameter/size_x_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/size_y = Vector4(0, 1, 1, 0)
+shader_parameter/size_y_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/size_z = Vector4(0, 1, 1, 0)
+shader_parameter/size_z_keys = Vector4i(0, 0, 0, 0)
+shader_parameter/custom1 = [Vector4(0, 0, 0, 0), Vector4(1, 1, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/custom1_keys = [Vector4i(0, 0, 0, 0), Vector4i(0, 2, 0, 0), Vector4i(0, 0, 0, 0), Vector4i(0, 0, 0, 0)]
+shader_parameter/custom2 = [Vector4(3, 0.1, 0, 0), Vector4(3, 96, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/custom2_keys = [Vector4i(0, 0, 0, 0), Vector4i(0, 0, 0, 0), Vector4i(0, 0, 0, 0), Vector4i(0, 0, 0, 0)]
+shader_parameter/custom1_color_mode = -1
+shader_parameter/custom1_color_a = Vector4(1, 1, 1, 1)
+shader_parameter/custom1_color_b = Vector4(1, 1, 1, 1)
+shader_parameter/custom1_gradient_a = Vector4i(0, 0, 0, 0)
+shader_parameter/custom1_gradient_b = Vector4i(0, 0, 0, 0)
+shader_parameter/custom_lanes = 16527311
+shader_parameter/custom1_min = Vector4(0, -1, 0, 0)
+shader_parameter/custom1_max = Vector4(0, 1, 0, 0)
+shader_parameter/custom2_min = Vector4(0, 0, 0, 0)
+shader_parameter/custom2_max = Vector4(0.1, 96, 0, 0)
+shader_parameter/curve_keys = PackedVector4Array(0, 1, -2, -2, 1, -1, -2, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/gradient_keys = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0.2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/gradient_fixed_mask = 0
+
 [node name="Main" type="Node3D" unique_id=976627802]
 script = ExtResource("1_gck0f")
 
@@ -296,6 +508,63 @@ material = SubResource("ShaderMaterial_by3rn")
 position = Vector2(-49, 0)
 mesh = SubResource("QuadMesh_gck0f")
 
+[node name="VFX_Wind_Flows_01" parent="." unique_id=1641172107 instance=ExtResource("13_if514")]
+transform = Transform3D(-0.0056198975, 0, -0.9999842, 0, 1, 0, 0.9999842, 0, -0.0056198975, -23.036594, 37.50882, 158.00381)
+
+[node name="Wind Particles" parent="VFX_Wind_Flows_01" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21052551, 22.11834, 37.461464)
+lifetime = 20.0
+
+[node name="Wind Particles2" type="GPUParticles3D" parent="VFX_Wind_Flows_01" unique_id=806444881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.216156, -13.197163, -92.898636)
+material_override = ExtResource("14_crh45")
+cast_shadow = 0
+instance_shader_parameters/vfx_custom1_max = Vector4(0, 1, 0, 0)
+instance_shader_parameters/vfx_custom1_min = Vector4(0, -1, 0, 0)
+instance_shader_parameters/vfx_custom2_max = Vector4(0.1, 96, 0, 0)
+instance_shader_parameters/vfx_custom2_min = Vector4(0, 0, 0, 0)
+instance_shader_parameters/vfx_custom_lanes = 16527311
+instance_shader_parameters/vfx_mesh_count = 1
+instance_shader_parameters/vfx_particle_size_limits = Vector2(0, 500)
+instance_shader_parameters/vfx_pivot = Vector3(0, 0, 0)
+instance_shader_parameters/vfx_render_alignment = 2
+instance_shader_parameters/vfx_render_mode = 4
+instance_shader_parameters/vfx_stream_map = Vector2i(7754802, 1096344)
+instance_shader_parameters/vfx_tiles = Vector2i(1, 1)
+amount = 2400
+lifetime = 20.0
+preprocess = 19.9999
+fixed_fps = 0
+visibility_aabb = AABB(-235.69023, -222.28839, -245.51326, 465, 465, 465)
+process_material = SubResource("ShaderMaterial_cd976")
+draw_pass_1 = ExtResource("16_a73mu")
+
+[node name="Wind Particles3" type="GPUParticles3D" parent="VFX_Wind_Flows_01" unique_id=160176788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.97641, -20.715958, -11.904785)
+material_override = ExtResource("14_crh45")
+cast_shadow = 0
+instance_shader_parameters/vfx_custom1_max = Vector4(0, 1, 0, 0)
+instance_shader_parameters/vfx_custom1_min = Vector4(0, -1, 0, 0)
+instance_shader_parameters/vfx_custom2_max = Vector4(0.1, 96, 0, 0)
+instance_shader_parameters/vfx_custom2_min = Vector4(0, 0, 0, 0)
+instance_shader_parameters/vfx_custom_lanes = 16527311
+instance_shader_parameters/vfx_mesh_count = 1
+instance_shader_parameters/vfx_particle_size_limits = Vector2(0, 500)
+instance_shader_parameters/vfx_pivot = Vector3(0, 0, 0)
+instance_shader_parameters/vfx_render_alignment = 2
+instance_shader_parameters/vfx_render_mode = 4
+instance_shader_parameters/vfx_stream_map = Vector2i(7754802, 1096344)
+instance_shader_parameters/vfx_tiles = Vector2i(1, 1)
+amount = 2400
+lifetime = 20.0
+preprocess = 19.9999
+fixed_fps = 0
+visibility_aabb = AABB(-235.69023, -222.28839, -245.51326, 465, 465, 465)
+process_material = SubResource("ShaderMaterial_cd976")
+draw_pass_1 = ExtResource("16_a73mu")
+
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+
+[editable path="VFX_Wind_Flows_01"]

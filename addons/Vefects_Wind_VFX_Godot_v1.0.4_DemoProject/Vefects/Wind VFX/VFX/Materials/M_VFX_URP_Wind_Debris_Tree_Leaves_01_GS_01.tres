@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bgeifgkmi3bpn"]
+
+[ext_resource type="Shader" uid="uid://fu22ys8i4yg0" path="res://Vefects/Wind VFX/Shared/Shaders/SH_Vefects_URP_Particles_LUT_01_Two_Sided.gdshader" id="1_8f26d"]
+[ext_resource type="Texture2D" uid="uid://cj1nb5uqbde85" path="res://Vefects/Wind VFX/VFX/Textures/LUTs/T_VFX_LUT_GS_01.tga" id="2_8b3c9"]
+[ext_resource type="Texture2D" uid="uid://bukpmn07d03g7" path="res://Vefects/Wind VFX/VFX/Textures/Debris/T_VFX_Wind_Debris_Leaves_GS_01_HD.tga" id="3_a7d8f"]
+[ext_resource type="Texture2D" uid="uid://dnpu825jgp1n0" path="res://Vefects/Wind VFX/VFX/Textures/Noises/T_VFX_Noise_Perlin_02.tga" id="4_2074a"]
+[ext_resource type="Texture2D" uid="uid://bk1dnklx6y8rh" path="res://Vefects/Wind VFX/VFX/Textures/Debris/T_VFX_Wind_Debris_Leaves_Color_01_HD_Mask.tga" id="5_6f098"]
+
+[resource]
+shader = ExtResource("1_8f26d")
+shader_parameter/lut = ExtResource("2_8b3c9")
+shader_parameter/lut_sampling = Vector3i(1, 1, 1)
+shader_parameter/lut_amplitude = 1
+shader_parameter/lut_offset = 0
+shader_parameter/lut_offset_randomness = 0
+shader_parameter/lut_pan_speed = Vector4(0, 0, 0, 0)
+shader_parameter/main_texture = ExtResource("3_a7d8f")
+shader_parameter/main_texture_sampling = Vector3i(1, 1, 1)
+shader_parameter/main_texture_st = Vector4(1, 1, 0, 0)
+shader_parameter/tint = Color(1, 1, 1, 0)
+shader_parameter/emission_intensity = 1
+shader_parameter/uv_pan = Vector4(0, 0, 0, 0)
+shader_parameter/uv_scale = Vector4(1, 1, 0, 0)
+shader_parameter/main_texture1 = ExtResource("4_2074a")
+shader_parameter/main_texture1_sampling = Vector3i(0, 0, 0)
+shader_parameter/main_texture1_st = Vector4(1, 1, 0, 0)
+shader_parameter/uvd_pan = Vector4(-0.1, 0.013, 0, 0)
+shader_parameter/uvd_scale = Vector4(0.333, 0.5, 0, 0)
+shader_parameter/uvd_lerp = 0.02
+shader_parameter/mask_texture = ExtResource("5_6f098")
+shader_parameter/mask_texture_sampling = Vector3i(1, 1, 0)
+shader_parameter/depth_fade = 0
+shader_parameter/camera_depth_fade_length = 0.01
+shader_parameter/camera_depth_fade_offset = 0
+shader_parameter/cull1 = 0
+shader_parameter/src1 = 5
+shader_parameter/dst1 = 10
+shader_parameter/z_write1 = 0
+shader_parameter/z_test1 = 2

@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://l2a8l8kpukhn"]
+
+[ext_resource type="Shader" uid="uid://d0h4xt3dk7s0u" path="res://Vefects/Wind VFX/Shared/Shaders/SH_Vefects_URP_Wind_Flows_01_Unlit_Two_Sided.gdshader" id="1_d6bb2"]
+[ext_resource type="Texture2D" uid="uid://dh6340fvxx6jd" path="res://Vefects/Wind VFX/VFX/Textures/Masks/T_VFX_Wind_Shape_Mask_03.tga" id="2_0a277"]
+[ext_resource type="Texture2D" uid="uid://bh2clxo7xhbdr" path="res://Vefects/Wind VFX/VFX/Textures/Masks/T_VFX_Cutout_RGB_Pack_01.tga" id="3_af6f2"]
+[ext_resource type="Texture2D" uid="uid://bj1112l8r326m" path="res://Vefects/Wind VFX/VFX/Textures/Noises/T_VFX_Noise_Perlin_03.tga" id="4_62ba0"]
+
+[resource]
+shader = ExtResource("1_d6bb2")
+shader_parameter/emission_multiply = 1
+shader_parameter/texture_color_mult = 0
+shader_parameter/texture_color_real_mult = 0
+shader_parameter/opacity_texture = ExtResource("2_0a277")
+shader_parameter/opacity_texture_sampling = Vector3i(0, 0, 1)
+shader_parameter/opacity_texture_channel = Vector4(0, 1, 0, 0)
+shader_parameter/opacity_texture_uvs = Vector4(0.7, 1, 0, 0)
+shader_parameter/cutout_texture = ExtResource("3_af6f2")
+shader_parameter/cutout_texture_sampling = Vector3i(0, 0, 0)
+shader_parameter/cutout_texture_channel = Vector4(0, 0, 1, 0)
+shader_parameter/cutout_texture_uvs = Vector4(1, 1, 0, 0)
+shader_parameter/cutout_texture_uvp = Vector4(0, 0, 0, 0)
+shader_parameter/distortion_texture = ExtResource("4_62ba0")
+shader_parameter/distortion_texture_sampling = Vector3i(0, 0, 0)
+shader_parameter/distortion_texture_channel = Vector4(0, 1, 0, 0)
+shader_parameter/distortion_texture_uvp = Vector4(0.1, 0.2, 0, 0)
+shader_parameter/distortion_texture_uvs = Vector4(1, 5, 0, 0)
+shader_parameter/distortion_lerp = 0.03
+shader_parameter/erosion_smoothness = 1
+shader_parameter/erosion_cutout_smoothness = 1
+shader_parameter/fr_scale = 1
+shader_parameter/fr_power = 1
+shader_parameter/fr_bias = 0
+shader_parameter/depth_fade = 1
+shader_parameter/camera_depth_fade_length = 3
+shader_parameter/camera_depth_fade_offset = 0

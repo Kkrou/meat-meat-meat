@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dpkgfrr55opok"
+path="res://.godot/imported/VFX_URP_Post.glsl-e1a6e126e0d27d101514dcb024083217.res"
+
+[deps]
+
+source_file="res://Vefects/Wind VFX/Demo/Resources/Post/VFX_URP_Post.glsl"
+dest_files=["res://.godot/imported/VFX_URP_Post.glsl-e1a6e126e0d27d101514dcb024083217.res"]
+
+[params]
+

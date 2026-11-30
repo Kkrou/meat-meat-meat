@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://djvb60xgky8d0"]
+
+[ext_resource type="Shader" uid="uid://buqlp8pcm5n4y" path="res://Vefects/Wind VFX/Demo/Resources/Shaders/SH_Vefects_Grid_01.gdshader" id="1_cd6c7"]
+[ext_resource type="Texture2D" uid="uid://c167t1527uaxf" path="res://Vefects/Wind VFX/Demo/Resources/Textures/T_VFX_Grid_01_Masks.tga" id="2_066f4"]
+[ext_resource type="Texture2D" uid="uid://cjkgmqgmkwck3" path="res://Vefects/Wind VFX/Demo/Resources/Textures/T_VFX_Grid_01_Texture.tga" id="3_7237c"]
+[ext_resource type="Texture2D" uid="uid://c6ttb0k1hlu5d" path="res://Vefects/Wind VFX/Demo/Resources/Textures/T_VFX_Grid_01_Normal.tga" id="4_d25eb"]
+[ext_resource type="Texture2D" uid="uid://dt80dkgvhp5sy" path="res://Vefects/Wind VFX/Demo/Resources/Textures/T_VFX_Lush_HDRI_01_R_225.hdr" id="5_7906a"]
+
+[resource]
+shader = ExtResource("1_cd6c7")
+shader_parameter/masks = ExtResource("2_066f4")
+shader_parameter/texture_map = ExtResource("3_7237c")
+shader_parameter/normal_map = ExtResource("4_d25eb")
+shader_parameter/tile_overall = 400
+shader_parameter/tile_x = 1
+shader_parameter/tile_y = 1
+shader_parameter/texture_tile_overall = 1
+shader_parameter/masks_tile_overall = 1
+shader_parameter/normal_intensity = 2
+shader_parameter/roughness_min = 0.45
+shader_parameter/roughness_max = 0.3
+shader_parameter/specular = 0.01
+shader_parameter/random_tile_colors_max = 1
+shader_parameter/color_overall = Vector3(0.0331048, 0.0331048, 0.0331048)
+shader_parameter/color_01 = Vector3(1, 1, 1)
+shader_parameter/color_02 = Vector3(0.5911141, 0.5911141, 0.5911141)
+shader_parameter/urp_reflection = ExtResource("5_7906a")
+shader_parameter/urp_reflection_intensity = 1.333
+shader_parameter/urp_reflection_lod_offset = -0.5931094

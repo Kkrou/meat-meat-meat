@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfjsx4bqiam4w"
+path="res://.godot/imported/SFX_Vefects_Wind_VFX_Wind_Off_OneShot.wav-1632707be22957e03ab50649d725fce1.sample"
+
+[deps]
+
+source_file="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Off_OneShot.wav"
+dest_files=["res://.godot/imported/SFX_Vefects_Wind_VFX_Wind_Off_OneShot.wav-1632707be22957e03ab50649d725fce1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0
