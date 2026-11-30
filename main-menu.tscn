@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpdacrdqaraix"]
 
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="1_4gyfd"]
+[ext_resource type="Script" uid="uid://bw5dqybups6q5" path="res://buttons.gd" id="1_gck0f"]
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_uq2ob"]
 [ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_46a5s"]
 [ext_resource type="Shader" uid="uid://0c178m0yctv3" path="res://script/stylized-sky.gdshader" id="4_cc6s4"]
@@ -190,6 +191,7 @@ size = Vector2(1152, 648)
 center_offset = Vector3(625, 324, 0)
 
 [node name="Main" type="Node3D" unique_id=976627802]
+script = ExtResource("1_gck0f")
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1097524623]
 data_directory = "res://terrain-data"
@@ -293,3 +295,7 @@ transform = Transform3D(-0.9630592, 7.1753505e-09, -0.26928967, 0.054926053, 0.9
 material = SubResource("ShaderMaterial_by3rn")
 position = Vector2(-49, 0)
 mesh = SubResource("QuadMesh_gck0f")
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
