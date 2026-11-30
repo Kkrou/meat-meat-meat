@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cilxhubauxenb"]
+
+[ext_resource type="Texture2D" uid="uid://spmxfb75eykl" path="res://textures/Material.001_baseColor.png" id="1_ecfth"]
+[ext_resource type="Script" uid="uid://dli76nlnm7d3r" path="res://progress_bar.gd" id="1_gov4d"]
+[ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="1_pg7vo"]
+[ext_resource type="Shader" uid="uid://dl0ucwskv2ffj" path="res://script/pixel-art.gdshader" id="3_1l04a"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_xvgud"]
+size = Vector2(1200, 700)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pg7vo"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l04a"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecfth"]
+shader = ExtResource("3_1l04a")
+shader_parameter/target_resolution = Vector2(960, 540)
+shader_parameter/range_per_color = 12
+
+[sub_resource type="QuadMesh" id="QuadMesh_wc73m"]
+size = Vector2(1152, 648)
+
+[node name="loading" type="Node2D" unique_id=136357708]
+
+[node name="BGcolor" type="MeshInstance2D" parent="." unique_id=608114148]
+modulate = Color(0.35257247, 4.4220127e-07, 1.4439226e-07, 1)
+position = Vector2(268, 301)
+scale = Vector2(2, 2)
+mesh = SubResource("QuadMesh_xvgud")
+texture = ExtResource("1_ecfth")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1199980709]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 268.0
+offset_top = 301.0
+offset_right = 568.0
+offset_bottom = 333.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.62557507, 1.4318898e-06, 5.7756904e-07, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_pg7vo")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_pg7vo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1l04a")
+script = ExtResource("1_gov4d")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1680871642]
+material = SubResource("ShaderMaterial_ecfth")
+position = Vector2(577, 327)
+mesh = SubResource("QuadMesh_wc73m")

@@ -65,6 +65,30 @@ corner_detail = 20
 shadow_color = Color(0, 0, 0, 0.8039216)
 shadow_size = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vs7q8"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_880us"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [resource]
 default_font = ExtResource("1_xj0qj")
 Button/colors/font_color = Color(0.8217887, 0.82178867, 0.82178867, 1)
@@ -91,3 +115,10 @@ Button/styles/focus = SubResource("StyleBoxFlat_ikgyh")
 Button/styles/hover = SubResource("StyleBoxFlat_2nuhy")
 Button/styles/normal = SubResource("StyleBoxFlat_hjs1b")
 Button/styles/pressed = SubResource("StyleBoxFlat_vcnit")
+ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
+ProgressBar/constants/outline_size = 0
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/fonts/font = ExtResource("1_xj0qj")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_vs7q8")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_880us")
