@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://cpdacrdqaraix"]
+
+[ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="1_4gyfd"]
+[ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_uq2ob"]
+[ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_46a5s"]
+[ext_resource type="Shader" uid="uid://0c178m0yctv3" path="res://script/stylized-sky.gdshader" id="4_cc6s4"]
+[ext_resource type="Texture2D" uid="uid://bf7etgas0iggb" path="res://script/circle_05_a.png" id="5_qiyd7"]
+[ext_resource type="Shader" uid="uid://dl0ucwskv2ffj" path="res://script/pixel-art.gdshader" id="10_ank1t"]
+[ext_resource type="Theme" uid="uid://u0e5yrvw5yti" path="res://button-theme.tres" id="10_by3rn"]
+[ext_resource type="PackedScene" uid="uid://bhywtj4qkxsb1" path="res://models/meat-piece.tscn" id="11_eimum"]
+[ext_resource type="PackedScene" uid="uid://bkr8ulearbmf4" path="res://models/heart.tscn" id="12_gxuqt"]
+[ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="13_63kaq"]
+[ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="16_xatgx"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_getpj"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ryguw"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_getpj")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_getpj"]
+name = "Meat_Raw_001_basecolor"
+albedo_texture = ExtResource("1_4gyfd")
+normal_texture = ExtResource("2_uq2ob")
+normal_depth = 2.0
+ao_strength = 1.0
+ao_light_affect = 1.0
+roughness = -1.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_d13ii"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ryguw")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_getpj")])
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m6kh4"]
+noise_type = 2
+frequency = 0.029
+fractal_type = 2
+fractal_octaves = 3
+fractal_gain = 0.195
+cellular_return_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i2r35"]
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_m6kh4")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_getpj"]
+render_priority = 0
+shader = ExtResource("3_46a5s")
+shader_parameter/sea_level = 5.000000819565997
+shader_parameter/water_color = Color(0.1058, 0.1568, 0.2117, 1)
+shader_parameter/visible_depth = 256.0
+shader_parameter/depth_curve = 0.1
+shader_parameter/shore_blend = 0.999999977648
+shader_parameter/refraction_strength = 0.02
+shader_parameter/time_scale = 8.0
+shader_parameter/height_scale = 3.0
+shader_parameter/ocean_scale = 2.0
+shader_parameter/fresnel_scale = 0.5
+shader_parameter/fresnel_power = 1.0
+shader_parameter/specular = 1.0
+shader_parameter/foam_enabled = true
+shader_parameter/foam_height = 1.350000064125
+shader_parameter/foam_top_intensity = 2.0
+shader_parameter/foam_distance = 3072.00014591674
+shader_parameter/foam_shore_enabled = true
+shader_parameter/foam_shore_intensity = 1.30000005849012
+shader_parameter/foam_noise_texture = SubResource("NoiseTexture2D_i2r35")
+shader_parameter/foam_noise_scale = 1.5
+shader_parameter/light_scattering_enabled = true
+shader_parameter/height_scattering = 6.000000285
+shader_parameter/height_threshold = 0.1
+shader_parameter/height_angle_threshold = 0.21
+shader_parameter/fersnel_scattering = 20.0
+shader_parameter/direct_scattering = 10.0
+shader_parameter/_mesh_size = 32.0
+shader_parameter/_subdiv = 1.0
+shader_parameter/_vertex_spacing = 4.0
+shader_parameter/_vertex_density = 0.25
+shader_parameter/_target_pos = Vector3(0, 0, 0)
+shader_parameter/_light_direction = Vector3(0, 0.76604444, 0.64278764)
+shader_parameter/_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_efxa6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dg77c"]
+noise = SubResource("FastNoiseLite_efxa6")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ycdy4"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w48qg"]
+noise = SubResource("FastNoiseLite_ycdy4")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vivmo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2cqfq"]
+noise = SubResource("FastNoiseLite_vivmo")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dg77c"]
+shader = ExtResource("4_cc6s4")
+shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_2cqfq")
+shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_w48qg")
+shader_parameter/cloud_curves = SubResource("NoiseTexture2D_dg77c")
+shader_parameter/clouds_samples = 32
+shader_parameter/shadow_sample = 4
+shader_parameter/clouds_density = 0.5000000074506
+shader_parameter/clouds_scale = 1.5
+shader_parameter/clouds_smoothness = 0.035
+shader_parameter/clouds_light_color = Color(1, 1, 1, 1)
+shader_parameter/clouds_shadow_intensity = 10.0
+shader_parameter/high_clouds_density = 0.0
+shader_parameter/top_color = Color(0.2901961, 0.02745098, 0.0627451, 1)
+shader_parameter/bottom_color = Color(0.6379732, 0.114864014, 0.18141407, 1)
+shader_parameter/sun_scatter = Color(0.93935597, 0.27958903, 0.3328984, 1)
+shader_parameter/astro_tint = Color(1, 0.40724552, 0.338652, 1)
+shader_parameter/astro_sampler = ExtResource("5_qiyd7")
+shader_parameter/astro_scale = 4.0000000596048
+shader_parameter/astro_intensity = 3.0
+shader_parameter/stars_intensity = 5.0
+shader_parameter/shooting_stars_intensity = 0.0
+shader_parameter/shooting_star_tint = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_ycdy4"]
+sky_material = SubResource("ShaderMaterial_dg77c")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+background_energy_multiplier = 0.5
+sky = SubResource("Sky_ycdy4")
+ambient_light_source = 3
+ambient_light_color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+ambient_light_sky_contribution = 0.1
+ambient_light_energy = 0.5
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 2.0
+ssao_intensity = 5.0
+ssao_light_affect = 0.1
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+fog_enabled = true
+fog_light_color = Color(0.72247714, 0.41545546, 0.4377443, 1)
+fog_light_energy = 0.1
+fog_sun_scatter = 0.05
+fog_density = 0.007
+fog_sky_affect = 0.9
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0001
+volumetric_fog_length = 200.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_by3rn"]
+shader = ExtResource("10_ank1t")
+shader_parameter/target_resolution = Vector2(960, 540)
+shader_parameter/range_per_color = 12
+
+[sub_resource type="QuadMesh" id="QuadMesh_gck0f"]
+size = Vector2(1152, 648)
+center_offset = Vector3(625, 324, 0)
+
+[node name="Main" type="Node3D" unique_id=976627802]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1097524623]
+data_directory = "res://terrain-data"
+material = SubResource("Terrain3DMaterial_82xsv")
+assets = SubResource("Terrain3DAssets_d13ii")
+collision_mode = 3
+displacement_sharpness = 0.5
+ocean_material = SubResource("ShaderMaterial_getpj")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Enviorment" type="Node" parent="." unique_id=1013091573]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviorment" unique_id=1719016655]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviorment" unique_id=1788189058]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 50.60275, 0)
+light_color = Color(0.9999623, 0.5856383, 0.5247515, 1)
+light_energy = 0.5
+light_indirect_energy = 0.5
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="Meat pieces" type="Node" parent="Enviorment" unique_id=261746168]
+
+[node name="meat piece16" parent="Enviorment/Meat pieces" unique_id=1047113117 instance=ExtResource("11_eimum")]
+transform = Transform3D(223.50716, 108.60734, -27.367857, 55.140522, -53.52875, 237.89532, 97.48885, -218.72154, -71.810905, -74.347244, 44.91029, 207.4871)
+
+[node name="meat piece18" parent="Enviorment/Meat pieces" unique_id=1539680811 instance=ExtResource("11_eimum")]
+transform = Transform3D(222.00113, 89.18724, 72.53365, -35.576176, -96.69421, 227.7818, 109.31527, -212.59317, -73.173134, 33.217247, 44.91029, 207.4871)
+
+[node name="hearts" type="Node" parent="Enviorment" unique_id=895872931]
+
+[node name="Heart" parent="Enviorment/hearts" unique_id=1104504886 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(1, 0, 0, 0, 0.5260952, 0.8504257, 0, -0.8504257, 0.5260952, -317.21317, -0.58515215, 10.614327)
+
+[node name="Heart16" parent="Enviorment/hearts" unique_id=1290954647 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(-2.9679704, -4.9501634, -11.648475, 10.510074, 5.7023106, -5.101181, 7.051918, -10.582037, 2.7001758, 77.371155, -9.486128, 242.09344)
+
+[node name="Heart17" parent="Enviorment/hearts" unique_id=315196979 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(-2.9679704, -4.9501634, -11.648475, 10.510074, 5.7023106, -5.101181, 7.051918, -10.582037, 2.7001758, 137.84604, -21.307264, 135.75014)
+
+[node name="Heart18" parent="Enviorment/hearts" unique_id=913452049 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(0.6725953, 2.6507654, -15.764551, -13.702961, -8.030257, -1.9349028, -8.232648, 13.582651, 1.9326386, 115.97261, -10.879702, 200.54085)
+
+[node name="Heart22" parent="Enviorment/hearts" unique_id=190974050 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(0.67259514, 2.6507654, -15.764551, 2.6552587, -15.577842, -2.5060842, -15.763795, -2.5108366, -1.0947533, 167.32535, -10.879702, 149.0032)
+
+[node name="Heart19" parent="Enviorment/hearts" unique_id=1427697398 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(2.675894, 4.2224474, -4.900054, 3.143189, 3.7858043, 4.978761, 5.6533136, -4.10349, -0.44879147, -13.723648, -1.7485065, 176.90736)
+
+[node name="Heart20" parent="Enviorment/hearts" unique_id=606308790 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(6.2971263, -5.720682, 5.2554693, 5.882079, 7.9303665, 1.5844265, -5.074178, 2.0935721, 8.358808, -71.50965, -12.089144, 179.4385)
+
+[node name="Heart21" parent="Enviorment/hearts" unique_id=968982111 instance=ExtResource("12_gxuqt")]
+transform = Transform3D(5.9307284, 2.3481882, -7.7014613, 4.3076153, 7.155787, 5.499014, 6.80227, -6.578809, 3.2323956, -30.223015, -23.758821, 101.64725)
+
+[node name="Fibre" type="Node" parent="Enviorment" unique_id=17774205]
+
+[node name="fibre2" parent="Enviorment/Fibre" unique_id=1007041104 instance=ExtResource("13_63kaq")]
+transform = Transform3D(2.819882, -0.75376785, -20.796154, 0.10128087, 20.986464, -0.74693245, 20.809563, 3.874302e-07, 2.8216996, -14.928246, 22.68933, 193.61917)
+
+[node name="fibre10" parent="Enviorment/Fibre" unique_id=1623392450 instance=ExtResource("13_63kaq")]
+transform = Transform3D(0.0038364641, 0.7328793, 20.987206, 0.109888256, 20.986916, -0.73288935, -20.99971, 0.10995519, -9.173799e-07, -14.928246, -10.362947, 187.87639)
+
+[node name="play" type="Button" parent="." unique_id=19704041]
+offset_left = 101.0
+offset_top = 445.0
+offset_right = 185.0
+offset_bottom = 473.0
+theme = ExtResource("10_by3rn")
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("16_xatgx")
+text = "Play"
+
+[node name="credits" type="Button" parent="." unique_id=776966664]
+offset_left = 101.0
+offset_top = 500.0
+offset_right = 185.0
+offset_bottom = 523.0
+theme = ExtResource("10_by3rn")
+theme_override_constants/outline_size = 3
+text = "Credits
+"
+
+[node name="quit" type="Button" parent="." unique_id=768561510]
+offset_left = 101.0
+offset_top = 549.0
+offset_right = 185.0
+offset_bottom = 572.0
+theme = ExtResource("10_by3rn")
+theme_override_constants/outline_size = 3
+text = "Quit
+"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1577941942]
+transform = Transform3D(-0.9630592, 7.1753505e-09, -0.26928967, 0.054926053, 0.9789779, -0.19643173, 0.26362863, -0.20396641, -0.9428137, -13.294864, 16.530418, 54.30017)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Camera3D" unique_id=1965675696]
+material = SubResource("ShaderMaterial_by3rn")
+position = Vector2(-49, 0)
+mesh = SubResource("QuadMesh_gck0f")

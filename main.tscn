@@ -876,6 +876,9 @@ transform = Transform3D(-2.8650277, -0.053934313, -0.8880936, -0.1903656, 2.9622
 [node name="fibre2" parent="Enviorment/Fibre" unique_id=1007041104 instance=ExtResource("4_yaehf")]
 transform = Transform3D(2.819882, -0.75376785, -20.796154, 0.10128087, 20.986464, -0.74693245, 20.809563, 3.874302e-07, 2.8216996, -14.928246, 22.68933, 193.61917)
 
+[node name="fibre10" parent="Enviorment/Fibre" unique_id=1965447598 instance=ExtResource("4_yaehf")]
+transform = Transform3D(0.0038364641, 0.7328793, 20.987206, 0.109888256, 20.986916, -0.73288935, -20.99971, 0.10995519, -9.173799e-07, -14.928246, -7.2936363, 207.17014)
+
 [node name="[Left Click]" type="Label" parent="." unique_id=422239690]
 offset_left = 273.0
 offset_top = 508.0
