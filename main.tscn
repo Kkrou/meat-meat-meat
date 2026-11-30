@@ -25,6 +25,7 @@
 [ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="23_lswn8"]
 [ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="24_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="25_0odxb"]
+[ext_resource type="Script" uid="uid://u3eohikdu34x" path="res://inGameMsg.gd" id="25_lswn8"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -301,8 +302,8 @@ size = Vector3(1, 7, 30)
 font = ExtResource("14_vivmo")
 font_size = 66
 font_color = Color(1, 0, 0, 1)
-outline_size = 5
-outline_color = Color(0.3965911, 0.002923594, 3.8263947e-06, 1)
+outline_size = 15
+outline_color = Color(0.1872617, 0.00088212837, 6.016344e-09, 1)
 shadow_size = 45
 shadow_color = Color(0, 0, 0, 0.7137255)
 
@@ -513,6 +514,18 @@ shader_parameter/custom2_max = Vector4(0.1, 96, 0, 0)
 shader_parameter/curve_keys = PackedVector4Array(0, 1, -2, -2, 1, -1, -2, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/gradient_keys = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0.2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/gradient_fixed_mask = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a6jrf"]
+size = Vector3(1, 40, 100)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lswn8"]
+font = ExtResource("14_vivmo")
+font_size = 66
+font_color = Color(0.8352941, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0, 1, 1, 1)
+shadow_size = 35
+shadow_color = Color(1, 1, 1, 0.7137255)
 
 [node name="Main" type="Node3D" unique_id=976627802]
 
@@ -1133,7 +1146,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
 shape = SubResource("BoxShape3D_2cqfq")
 
 [node name="Bliss-endScreen" type="ColorRect" parent="." unique_id=1819960605]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1228,29 +1240,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.66296, 5.818252, -4.3146
 
 [node name="GPUParticles3D" parent="Celing Blood PF" index="0" unique_id=1146607161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635244)
-
-[node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404.3905, 0.25216985, -1.0387263)
-max_speed = 7.0
-accel = 9.0
-decel = 7.0
-feet_head_y = 0.3
-auto_start_for_testing = false
-drop_time = 0.18
-impact_dip = 0.06
-recover_time = 0.3
-final_drop_depth = 0.15
-left_prompt_label = NodePath("../[Left Click]")
-right_prompt_label = NodePath("../[Right Click]")
-final_label = NodePath("../Reach The Hole")
-claw_effect = NodePath("../Blood/blood")
-
-[node name="Head" parent="CharacterBody3D" index="2" unique_id=228465702]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805, 0.9077693, -5.5879354e-09)
-
-[node name="Camera3D" parent="CharacterBody3D/Head" index="0" unique_id=708619513]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
-fov = 70.0
 
 [node name="VFX_Wind_Flows_01" parent="." unique_id=608701095 instance=ExtResource("21_1u8w0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271, 9, -13)
@@ -1384,52 +1373,176 @@ stream = ExtResource("25_0odxb")
 volume_db = -27.0
 autoplay = true
 
-[node name="Why must I be alone?" type="Label" parent="." unique_id=1505438253]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Trigger" type="Area3D" parent="." unique_id=1868068755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -346.09317, -0.14374161, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger" unique_id=1172708316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger2" type="Area3D" parent="." unique_id=1483577711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -289.79092, -0.14374161, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger2" unique_id=1778159680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.555176, 13.30525, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger3" type="Area3D" parent="." unique_id=89403090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.56485, -0.14374161, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger3" unique_id=105933416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.483353, 36.265347, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger4" type="Area3D" parent="." unique_id=1531419723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.81654, 62.51462, -1.7031393)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger4" unique_id=115281369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18424456 node_paths=PackedStringArray("trigger_areas", "labels")]
+script = ExtResource("25_lswn8")
+trigger_areas = [NodePath("../Trigger"), NodePath("../Trigger2"), NodePath("../Trigger3"), NodePath("../Trigger4")]
+labels = [NodePath("Why must I be alone?"), NodePath("Simply because i am different"), NodePath("How come i dont feel pain"), NodePath("Even though my body twitches and writhes"), NodePath("I dont want to join them"), NodePath("But its the only thing i can do"), NodePath("My mind is clear")]
+fade_duration = 0.8
+hold_duration = 3.0
+gap_between_labels = 0.2
+
+[node name="Why must I be alone?" type="Label" parent="CanvasLayer" unique_id=1505438253]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -435.0
+offset_top = -204.0
+offset_right = 435.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"Why must I be alone?\""
 label_settings = ExtResource("7_272bh")
+horizontal_alignment = 1
+vertical_alignment = 2
 
-[node name="Simply because i am different" type="Label" parent="." unique_id=598422639]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Simply because i am different" type="Label" parent="CanvasLayer" unique_id=598422639]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -601.0
+offset_top = -204.0
+offset_right = 601.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"Simply because I am different\""
 label_settings = ExtResource("7_272bh")
 
-[node name="How come i dont feel pain" type="Label" parent="." unique_id=1213892382]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="How come i dont feel pain" type="Label" parent="CanvasLayer" unique_id=1213892382]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -625.0
+offset_top = -198.0
+offset_right = 625.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"How come I dont feel  any pain\""
 label_settings = ExtResource("7_272bh")
 
-[node name="Even though my body twitches and writhes" type="Label" parent="." unique_id=2117229043]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Even though my body twitches and writhes" type="Label" parent="CanvasLayer" unique_id=2117229043]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -847.0
+offset_top = -198.0
+offset_right = 847.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"Even though my body twitches and writhes\""
 label_settings = ExtResource("7_272bh")
 
-[node name="I dont want to join them" type="Label" parent="." unique_id=2109129952]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="I dont want to join them" type="Label" parent="CanvasLayer" unique_id=2109129952]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -504.0
+offset_top = -200.0
+offset_right = 505.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"I don't want to join them\""
 label_settings = ExtResource("7_272bh")
 
-[node name="But its the only thing i can do" type="Label" parent="." unique_id=928602369]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="But its the only thing i can do" type="Label" parent="CanvasLayer" unique_id=928602369]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -614.0
+offset_top = -198.0
+offset_right = 615.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"But it's the only thing I can do\""
 label_settings = ExtResource("7_272bh")
 
-[node name="My mind i clear" type="Label" parent="." unique_id=1521917037]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="My mind is clear" type="Label" parent="CanvasLayer" unique_id=1521917037]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -352.0
+offset_top = -198.0
+offset_right = 353.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "\"My mind is clear\""
-label_settings = ExtResource("7_272bh")
+label_settings = SubResource("LabelSettings_lswn8")
+
+[node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404.3905, 0.25216985, -1.0387263)
+max_speed = 7.0
+accel = 9.0
+decel = 7.0
+feet_head_y = 0.3
+auto_start_for_testing = false
+drop_time = 0.18
+impact_dip = 0.06
+recover_time = 0.3
+final_drop_depth = 0.15
+left_prompt_label = NodePath("../[Left Click]")
+right_prompt_label = NodePath("../[Right Click]")
+final_label = NodePath("../Reach The Hole")
+claw_effect = NodePath("../Blood/blood")
+
+[node name="Head" parent="CharacterBody3D" index="2" unique_id=228465702]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805, 0.9077693, -5.5879354e-09)
+
+[node name="Camera3D" parent="CharacterBody3D/Head" index="0" unique_id=708619513]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
+fov = 70.0
 
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
 
 [editable path="Blood"]
 [editable path="Celing Blood PF"]
-[editable path="CharacterBody3D"]
 [editable path="VFX_Wind_Flows_01"]
+[editable path="CharacterBody3D"]

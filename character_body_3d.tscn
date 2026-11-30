@@ -189,7 +189,10 @@ target_position = Vector3(0, 0, -4)
 collision_mask = 3
 debug_shape_custom_color = Color(0, 0, 1, 1)
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Head/Camera3D" unique_id=715666741]
+[node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera3D" unique_id=139131567]
+layer = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Head/Camera3D/CanvasLayer" unique_id=715666741]
 material = SubResource("ShaderMaterial_f3sb7")
 mesh = SubResource("QuadMesh_hdwr6")
 
