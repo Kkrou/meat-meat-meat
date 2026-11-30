@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://r64b3vo0made" path="res://textures/meat/Meat_Raw_001_ambientOcclusion.jpg" id="3_7mycd"]
-[ext_resource type="Shader" uid="uid://biawd3fhk5weg" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_82xsv"]
+[ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_82xsv"]
 [ext_resource type="Texture2D" uid="uid://dxgx3lex645k" path="res://textures/meat/Meat_Raw_001_roughness.jpg" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="4_yaehf"]
 [ext_resource type="Texture2D" uid="uid://b3aakr7h00c42" path="res://textures/meat/Meat_Raw_001_normal.jpg" id="5_5vw27"]
@@ -46,7 +46,7 @@ _shader_parameters = {
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_xuqvo"]
 name = "tentacoliFinal"
 scene_file = ExtResource("1_a6jrf")
-density = 0.07462964
+density = 0.5
 last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
@@ -1135,6 +1135,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
 shape = SubResource("BoxShape3D_2cqfq")
 
 [node name="Bliss-endScreen" type="ColorRect" parent="." unique_id=1819960605]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
