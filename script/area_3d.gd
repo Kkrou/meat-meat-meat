@@ -2,6 +2,7 @@ extends Area3D
 
 @onready var color_rect: ColorRect = $"../Bliss-endScreen"
 @onready var label: Label = $"../Bliss-endScreen/Bliss"
+@onready var menu_scene_path: String = "res://main-menu.tscn"
 
 var triggered := false
 
@@ -28,4 +29,4 @@ func _play_end_sequence() -> void:
 
 	await get_tree().create_timer(5.0).timeout
 	if is_inside_tree():
-		get_tree().quit()
+		SceneTransition.change_scene(menu_scene_path)

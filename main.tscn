@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://cjibqe12ct4su"]
 
+[ext_resource type="PackedScene" uid="uid://bi5cwta6gp1oa" path="res://models/tentacoliFinal.glb" id="1_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://sajcr155km6v" path="res://character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://r64b3vo0made" path="res://textures/meat/Meat_Raw_001_ambientOcclusion.jpg" id="3_7mycd"]
-[ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_82xsv"]
+[ext_resource type="Shader" uid="uid://biawd3fhk5weg" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_82xsv"]
 [ext_resource type="Texture2D" uid="uid://dxgx3lex645k" path="res://textures/meat/Meat_Raw_001_roughness.jpg" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="4_yaehf"]
 [ext_resource type="Texture2D" uid="uid://b3aakr7h00c42" path="res://textures/meat/Meat_Raw_001_normal.jpg" id="5_5vw27"]
@@ -25,7 +26,7 @@
 [ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="23_lswn8"]
 [ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="24_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="25_0odxb"]
-[ext_resource type="Script" uid="uid://u3eohikdu34x" path="res://inGameMsg.gd" id="25_lswn8"]
+[ext_resource type="Script" uid="uid://u3eohikdu34x" path="res://script/inGameMsg.gd" id="25_lswn8"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -42,22 +43,10 @@ _shader_parameters = {
 &"region_blend": null
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_getpj"]
-transparency = 4
-cull_mode = 2
-vertex_color_use_as_albedo = true
-backlight_enabled = true
-backlight = Color(0.5, 0.5, 0.5, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 128.0
-distance_fade_max_distance = 96.0
-metadata/terrain3d_generated_material = true
-
-[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ryguw"]
-generated_type = 1
-height_offset = 0.5
-density = 10.0
-material_override = SubResource("StandardMaterial3D_getpj")
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_xuqvo"]
+name = "tentacoliFinal"
+scene_file = ExtResource("1_a6jrf")
+density = 0.07462964
 last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
@@ -72,7 +61,7 @@ ao_light_affect = 1.0
 roughness = -1.0
 
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_d13ii"]
-mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ryguw")])
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_xuqvo")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_getpj")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_m6kh4"]
@@ -522,7 +511,7 @@ size = Vector3(1, 40, 100)
 font = ExtResource("14_vivmo")
 font_size = 66
 font_color = Color(0.8352941, 1, 1, 1)
-outline_size = 4
+outline_size = 6
 outline_color = Color(0, 1, 1, 1)
 shadow_size = 30
 shadow_color = Color(1, 1, 1, 0.7137255)
@@ -1381,14 +1370,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
 shape = SubResource("BoxShape3D_a6jrf")
 
 [node name="Trigger2" type="Area3D" parent="." unique_id=1483577711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.33087, -0.14374161, -16.118303)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.33087, -1.9348431, -16.118303)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger2" unique_id=1778159680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.555176, 13.30525, 0)
 shape = SubResource("BoxShape3D_a6jrf")
 
 [node name="Trigger3" type="Area3D" parent="." unique_id=89403090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.56485, -0.14374161, -16.118303)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.56485, -0.28116798, -16.118303)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger3" unique_id=105933416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.483353, 36.265347, 0)
@@ -1405,9 +1394,8 @@ shape = SubResource("BoxShape3D_a6jrf")
 script = ExtResource("25_lswn8")
 trigger_areas = [NodePath("../Trigger"), NodePath("../Trigger2"), NodePath("../Trigger3"), NodePath("../Trigger4")]
 labels = [NodePath("Why must I be alone?"), NodePath("Simply because i am different"), NodePath("How come i dont feel pain"), NodePath("Even though my body twitches and writhes"), NodePath("I dont want to join them"), NodePath("But its the only thing i can do"), NodePath("My mind is clear")]
-fade_duration = 0.8
+fade_duration = 1.0
 hold_duration = 3.0
-gap_between_labels = 0.2
 
 [node name="Why must I be alone?" type="Label" parent="CanvasLayer" unique_id=1505438253]
 anchors_preset = 7
@@ -1517,7 +1505,7 @@ text = "\"My mind is clear\""
 label_settings = SubResource("LabelSettings_lswn8")
 
 [node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404.3905, 0.25216985, -1.0387263)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404, 0.25, -1.039)
 max_speed = 7.0
 accel = 9.0
 decel = 7.0
