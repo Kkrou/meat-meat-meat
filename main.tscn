@@ -1133,6 +1133,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
 shape = SubResource("BoxShape3D_2cqfq")
 
 [node name="Bliss-endScreen" type="ColorRect" parent="." unique_id=1819960605]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1230,7 +1231,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635
 
 [node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404.3905, 0.25216985, -1.0387263)
-feet_head_y = -0.6
+max_speed = 7.0
+accel = 9.0
+decel = 7.0
+feet_head_y = 0.3
 auto_start_for_testing = false
 drop_time = 0.18
 impact_dip = 0.06
@@ -1240,7 +1244,6 @@ left_prompt_label = NodePath("../[Left Click]")
 right_prompt_label = NodePath("../[Right Click]")
 final_label = NodePath("../Reach The Hole")
 claw_effect = NodePath("../Blood/blood")
-effect_min_emit_time = 0.5
 
 [node name="Head" parent="CharacterBody3D" index="2" unique_id=228465702]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805, 0.9077693, -5.5879354e-09)

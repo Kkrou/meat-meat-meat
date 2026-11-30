@@ -1,16 +1,33 @@
 extends CharacterBody3D
 
 # --- MOVEMENT ---
-const SPEED = 4.0
 const SENSITIVITY = 0.001
-const BOB_FREQ = 2
-const BOB_AMP = 0.08
-var t_bob = 0.0
 var gravity = 9.8
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
+
+# --- HEAVY MOVEMENT ---
+@export_group("Heavy Movement")
+@export var max_speed: float = 2.6              # top speed during a surge
+@export var accel: float = 5.0                  # lower = slower to get going
+@export var decel: float = 3.0                  # lower = keeps sliding after you let go
+@export var lurch_rate: float = 1.2             # surges per second
+@export_range(0.0, 1.0) var lurch_min_speed: float = 0.2   # speed fraction between surges (0 = full stop)
+@export var camera_dip: float = 0.06            # camera drops this much on each surge
+@export var camera_sway: float = 0.03           # side-to-side drag
+@export var camera_roll_deg: float = 2.0        # roll per lurch
+@export var camera_follow: float = 10.0         # lower = camera lags more behind the body
+@export var look_smoothing: float = 7.0         # lower = heavier turning
+@export_range(0.1, 1.0) var look_sens_moving_mult: float = 0.75   # mouse sensitivity multiplier while moving
+@export var stop_sink: float = 0.05             # head sinks this much when you stop moving
+@export var settle_speed: float = 3.0           # how slowly the head oozes back up (lower = slower)
+
+@export_group("Heavy Landing")
+@export var landing_sink_per_speed: float = 0.02   # camera dip per unit of fall speed
+@export var max_landing_sink: float = 0.3
+@export var landing_fov_pinch: float = 4.0         # FOV squeeze on landing (degrees)
 
 # --- CLAW ---
 @export_group("Claw")
@@ -60,9 +77,22 @@ var step_height := 0.0
 var final_label_tween: Tween
 var effect_base_y := 0.0                      # world height of the effect when the game starts
 
+# heavy movement state
+var lurch_t := 0.0                            # lurch cycle (1.0 = one full surge)
+var speed_ratio := 0.0                        # 0..1 current horizontal speed / max_speed
+var body_offset := 0.0                        # temporary camera sink (stop / landing), eases back to 0
+var was_moving := false
+var was_on_floor := true
+var target_yaw := 0.0                         # mouse look targets (the view eases toward them)
+var target_pitch := 0.0
+var base_fov := 75.0
+var fov_tween: Tween
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	standing_head_y = head.position.y
+	base_fov = camera.fov
+	_sync_look()
 	movement_locked = lock_movement_at_start
 	if left_prompt_label:
 		left_prompt_label.modulate.a = 0.0
@@ -79,12 +109,44 @@ func _ready():
 	if auto_start_for_testing:
 		start_claw_sequence()
 
-# Lowers the effect (vertically only) by a fraction of the head's drop
-func _process(_delta):
+func _process(delta):
+	# Lowers the effect (vertically only) by a fraction of the head's drop
 	var fx := claw_effect as Node3D
 	if fx:
 		var drop = standing_head_y - head.position.y
 		fx.global_position.y = effect_base_y - drop * effect_follow_factor
+
+	# Heavy look: the view eases toward the mouse targets.
+	# While locked (claw sequence, falling) the tweens/animations own the view,
+	# so we just keep the targets in sync and stay out of the way.
+	if movement_locked:
+		_sync_look()
+	else:
+		var k_look = 1.0 - exp(-look_smoothing * delta)
+		head.rotation.y = lerp_angle(head.rotation.y, target_yaw, k_look)
+		camera.rotation.x = lerpf(camera.rotation.x, target_pitch, k_look)
+
+	# Heavy camera: dip on each surge, sideways drag, roll, plus the slow
+	# "ooze back up" after stopping or landing. Only camera position/roll are
+	# touched, so the Head height used by the claw sequence is never affected.
+	body_offset = lerpf(body_offset, 0.0, 1.0 - exp(-settle_speed * delta))
+	var phase = lurch_t * TAU
+	var target_origin = Vector3(
+		cos(phase) * camera_sway * speed_ratio,
+		-_lurch_pulse() * camera_dip * speed_ratio + body_offset,
+		0.0)
+	var target_roll = sin(phase) * deg_to_rad(camera_roll_deg) * speed_ratio
+	var k_cam = 1.0 - exp(-camera_follow * delta)
+	camera.transform.origin = camera.transform.origin.lerp(target_origin, k_cam)
+	camera.rotation.z = lerpf(camera.rotation.z, target_roll, k_cam)
+
+# Sharp surge, long low trough (0..1)
+func _lurch_pulse() -> float:
+	return pow(sin(lurch_t * TAU) * 0.5 + 0.5, 3.0)
+
+func _sync_look():
+	target_yaw = head.rotation.y
+	target_pitch = camera.rotation.x
 
 # Lock the player manually (the intro script calls this)
 func lock_movement():
@@ -191,6 +253,7 @@ func _do_claw_step(anim_name: String):
 		# last click: final collapse, then control returns to the player
 		await _final_collapse()
 		claw_state = ClawState.DONE
+		_sync_look()                   # so the eased look doesn't snap when control returns
 		movement_locked = false
 		if final_label:
 			if final_label_tween and final_label_tween.is_valid():
@@ -230,10 +293,10 @@ func _final_collapse():
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	# FOV widens during the fall, settles after impact
-	var fov_tween = create_tween()
-	fov_tween.tween_property(camera, "fov", start_fov + final_fov_kick, final_drop_time)\
+	var fov_kick_tween = create_tween()
+	fov_kick_tween.tween_property(camera, "fov", start_fov + final_fov_kick, final_drop_time)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	fov_tween.tween_property(camera, "fov", start_fov, 0.6)\
+	fov_kick_tween.tween_property(camera, "fov", start_fov, 0.6)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 	# shake right at impact, fading out
@@ -271,17 +334,25 @@ func _unhandled_input(event):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	# Mouse look
 	if event is InputEventMouseMotion:
-		if movement_locked and lock_look_while_clawing:
+		if movement_locked:
+			if lock_look_while_clawing:
+				return
+			# look allowed while locked: apply directly (no easing)
+			head.rotate_y(-event.relative.x * SENSITIVITY)
+			camera.rotate_x(-event.relative.y * SENSITIVITY)
+			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
 			return
-		head.rotate_y(-event.relative.x * SENSITIVITY)
-		camera.rotate_x(-event.relative.y * SENSITIVITY)
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		# heavy look: only move the targets, _process eases the view toward them
+		var sens = SENSITIVITY * lerpf(1.0, look_sens_moving_mult, speed_ratio)
+		target_yaw -= event.relative.x * sens
+		target_pitch = clampf(target_pitch - event.relative.y * sens, deg_to_rad(-40), deg_to_rad(60))
 
 func _physics_process(delta):
 	# Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
+	var moving := false
 	if movement_locked:
 		# movement stopped during the intro, the claw sequence and the fall
 		velocity.x = 0.0
@@ -289,23 +360,42 @@ func _physics_process(delta):
 	else:
 		var input_dir = Input.get_vector("left", "right", "forward", "back")
 		var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		if direction:
-			velocity.x = direction.x * SPEED
-			velocity.z = direction.z * SPEED
-		else:
-			velocity.x = 0.0
-			velocity.z = 0.0
+		moving = direction != Vector3.ZERO
 
-	# Head bob
-	t_bob += delta * velocity.length() * float(is_on_floor())
-	camera.transform.origin = _headbob(t_bob)
+		# Lurch: speed surges in pulses instead of staying constant
+		var target := Vector3.ZERO
+		if moving:
+			lurch_t += delta * lurch_rate
+			var surge = lerpf(lurch_min_speed, 1.0, _lurch_pulse())
+			target = direction * max_speed * surge
+
+		# Slow acceleration / slow deceleration = weight
+		var rate = accel if moving else decel
+		velocity.x = move_toward(velocity.x, target.x, rate * delta)
+		velocity.z = move_toward(velocity.z, target.z, rate * delta)
+
+		# Sink slightly when you stop, then ooze back up
+		if was_moving and not moving and speed_ratio > 0.3:
+			body_offset = minf(body_offset, -stop_sink)
+
+	var fall_speed = velocity.y
 	move_and_slide()
 
-func _headbob(time) -> Vector3:
-	var pos = Vector3.ZERO
-	pos.y = sin(time * BOB_FREQ) * BOB_AMP
-	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
-	return pos
+	# Landing: heavy thud
+	if is_on_floor() and not was_on_floor and fall_speed < -3.0 and not movement_locked:
+		_land(-fall_speed)
+	was_on_floor = is_on_floor()
+	was_moving = moving
+	speed_ratio = clampf(Vector2(velocity.x, velocity.z).length() / max_speed, 0.0, 1.0)
+
+func _land(impact_speed: float):
+	body_offset = -minf(impact_speed * landing_sink_per_speed, max_landing_sink)
+	if fov_tween and fov_tween.is_valid():
+		fov_tween.kill()
+	camera.fov = base_fov - landing_fov_pinch
+	fov_tween = create_tween()
+	fov_tween.tween_property(camera, "fov", base_fov, 0.8)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _on_falling_trigger_body_entered(body: Node3D) -> void:
 	print("falling")
