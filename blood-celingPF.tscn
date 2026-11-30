@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bj5e1rgln50u3"]
+
+[ext_resource type="Shader" uid="uid://dln6rd20h0h32" path="res://bloodPF.tres" id="1_s423v"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_copgm"]
+emission_shape_scale = Vector3(20, 1, 20)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+scale_max = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1g8os"]
+render_priority = 0
+shader = ExtResource("1_s423v")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5lnip"]
+material = SubResource("ShaderMaterial_1g8os")
+
+[node name="Node3D" type="Node3D" unique_id=1653894015]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1146607161]
+amount = 400
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_copgm")
+draw_pass_1 = SubResource("QuadMesh_5lnip")

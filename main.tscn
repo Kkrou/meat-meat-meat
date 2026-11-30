@@ -18,6 +18,7 @@
 [ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="14_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cf6m2lxan63ff" path="res://models/intestines/intestines.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://ctbqllbkn1eyk" path="res://bloodPF.tscn" id="18_074og"]
+[ext_resource type="PackedScene" uid="uid://bj5e1rgln50u3" path="res://blood-celingPF.tscn" id="19_cegan"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_ig7tw"]
 _shader_parameters = {
@@ -966,8 +967,15 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805,
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
 fov = 70.0
 
+[node name="Node3D" parent="." unique_id=1653894015 instance=ExtResource("19_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.66296, 5.818252, -4.31464)
+
+[node name="GPUParticles3D" parent="Node3D" index="0" unique_id=1146607161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635244)
+
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
 
 [editable path="Blood"]
 [editable path="CharacterBody3D"]
+[editable path="Node3D"]
