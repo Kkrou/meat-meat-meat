@@ -283,11 +283,12 @@ size = Vector3(200, 1, 160)
 
 [sub_resource type="LabelSettings" id="LabelSettings_yaehf"]
 font = ExtResource("14_vivmo")
-font_size = 130
-outline_size = 10
+font_size = 250
+font_color = Color(0.8980392, 1, 1, 1)
+outline_size = 20
 outline_color = Color(0.4509804, 0.8235294, 0.83137256, 1)
-shadow_size = 25
-shadow_color = Color(1, 1, 1, 0.40392157)
+shadow_size = 70
+shadow_color = Color(1, 1, 1, 0.22352941)
 shadow_offset = Vector2(2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w48qg"]
@@ -298,11 +299,11 @@ size = Vector3(1, 7, 30)
 
 [sub_resource type="LabelSettings" id="LabelSettings_074og"]
 font = ExtResource("14_vivmo")
-font_size = 36
+font_size = 66
 font_color = Color(1, 0, 0, 1)
 outline_size = 5
 outline_color = Color(0.3965911, 0.002923594, 3.8263947e-06, 1)
-shadow_size = 25
+shadow_size = 45
 shadow_color = Color(0, 0, 0, 0.7137255)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cd976"]
@@ -1093,21 +1094,18 @@ transform = Transform3D(2.819882, -0.75376785, -20.796154, 0.10128087, 20.986464
 transform = Transform3D(0.0038364641, 0.7328793, 20.987206, 0.109888256, 20.986916, -0.73288935, -20.99971, 0.10995519, -9.173799e-07, -14.928246, -7.2936363, 207.17014)
 
 [node name="[Left Click]" type="Label" parent="." unique_id=422239690]
-offset_left = 273.0
-offset_top = 508.0
-offset_right = 464.0
-offset_bottom = 545.0
-grow_vertical = 0
+offset_left = 363.0
+offset_top = 749.0
+offset_right = 756.0
+offset_bottom = 824.0
 text = "[Left Click]"
 label_settings = ExtResource("7_272bh")
 
 [node name="[Right Click]" type="Label" parent="." unique_id=404392070]
-offset_left = 768.0
-offset_top = 505.0
-offset_right = 979.0
-offset_bottom = 549.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_left = 1225.0
+offset_top = 742.0
+offset_right = 1660.0
+offset_bottom = 831.0
 text = "[Right Click]"
 label_settings = ExtResource("7_272bh")
 
@@ -1117,10 +1115,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -145.5
-offset_top = -22.0
-offset_right = 145.5
-offset_bottom = 22.0
+offset_left = -352.0
+offset_top = -44.5
+offset_right = 352.0
+offset_bottom = 44.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Crawl To The Hole"
@@ -1135,7 +1133,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
 shape = SubResource("BoxShape3D_2cqfq")
 
 [node name="Bliss-endScreen" type="ColorRect" parent="." unique_id=1819960605]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1182,10 +1179,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -253.5
-offset_top = -100.5
-offset_right = 253.5
-offset_bottom = 100.5
+offset_left = -464.5
+offset_top = -177.0
+offset_right = 464.5
+offset_bottom = 177.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4

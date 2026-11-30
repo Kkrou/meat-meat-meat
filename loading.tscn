@@ -6,7 +6,7 @@
 [ext_resource type="Shader" uid="uid://dl0ucwskv2ffj" path="res://script/pixel-art.gdshader" id="3_1l04a"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_xvgud"]
-size = Vector2(1200, 700)
+size = Vector2(1920, 1080)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pg7vo"]
 content_margin_left = 2.0
@@ -41,14 +41,14 @@ shader_parameter/target_resolution = Vector2(960, 540)
 shader_parameter/range_per_color = 12
 
 [sub_resource type="QuadMesh" id="QuadMesh_wc73m"]
-size = Vector2(1152, 648)
+size = Vector2(1920, 1080)
 
 [node name="loading" type="Node2D" unique_id=136357708]
 
 [node name="BGcolor" type="MeshInstance2D" parent="." unique_id=608114148]
 modulate = Color(0.3529412, 0, 0, 1)
 self_modulate = Color(0.9340804, 0.9340805, 0.93408036, 1)
-position = Vector2(268, 301)
+position = Vector2(862, 481)
 scale = Vector2(2, 2)
 mesh = SubResource("QuadMesh_xvgud")
 texture = ExtResource("1_ecfth")
@@ -60,10 +60,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 268.0
-offset_top = 301.0
-offset_right = 568.0
-offset_bottom = 333.0
+offset_left = 540.0
+offset_top = 473.0
+offset_right = 990.0
+offset_bottom = 535.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -76,8 +76,9 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/background = SubResource("StyleBoxFlat_pg7vo")
 theme_override_styles/fill = SubResource("StyleBoxFlat_1l04a")
 script = ExtResource("1_gov4d")
+end_pause = 0.0
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1680871642]
 material = SubResource("ShaderMaterial_ecfth")
-position = Vector2(577, 327)
+position = Vector2(961, 541)
 mesh = SubResource("QuadMesh_wc73m")

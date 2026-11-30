@@ -192,8 +192,8 @@ shader_parameter/target_resolution = Vector2(960, 540)
 shader_parameter/range_per_color = 12
 
 [sub_resource type="QuadMesh" id="QuadMesh_gck0f"]
-size = Vector2(1152, 648)
-center_offset = Vector3(625, 324, 0)
+size = Vector2(1920, 1080)
+center_offset = Vector3(960, 540, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cd976"]
 shader = ExtResource("15_87lju")
@@ -472,30 +472,30 @@ transform = Transform3D(2.819882, -0.75376785, -20.796154, 0.10128087, 20.986464
 transform = Transform3D(0.0038364641, 0.7328793, 20.987206, 0.109888256, 20.986916, -0.73288935, -20.99971, 0.10995519, -9.173799e-07, -14.928246, -10.362947, 187.87639)
 
 [node name="play" type="Button" parent="." unique_id=19704041]
-offset_left = 101.0
-offset_top = 445.0
-offset_right = 185.0
-offset_bottom = 473.0
+offset_left = 173.0
+offset_top = 741.0
+offset_right = 263.0
+offset_bottom = 796.0
 theme = ExtResource("10_by3rn")
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("16_xatgx")
 text = "Play"
 
 [node name="credits" type="Button" parent="." unique_id=776966664]
-offset_left = 101.0
-offset_top = 500.0
-offset_right = 185.0
-offset_bottom = 523.0
+offset_left = 139.0
+offset_top = 831.0
+offset_right = 307.0
+offset_bottom = 876.0
 theme = ExtResource("10_by3rn")
 theme_override_constants/outline_size = 3
 text = "Credits
 "
 
 [node name="quit" type="Button" parent="." unique_id=768561510]
-offset_left = 101.0
-offset_top = 549.0
-offset_right = 185.0
-offset_bottom = 572.0
+offset_left = 173.0
+offset_top = 909.0
+offset_right = 271.0
+offset_bottom = 954.0
 theme = ExtResource("10_by3rn")
 theme_override_constants/outline_size = 3
 text = "Quit
@@ -506,7 +506,6 @@ transform = Transform3D(-0.9630592, 7.1753505e-09, -0.26928967, 0.054926053, 0.9
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Camera3D" unique_id=1965675696]
 material = SubResource("ShaderMaterial_by3rn")
-position = Vector2(-49, 0)
 mesh = SubResource("QuadMesh_gck0f")
 
 [node name="VFX_Wind_Flows_01" parent="." unique_id=1641172107 instance=ExtResource("13_if514")]
