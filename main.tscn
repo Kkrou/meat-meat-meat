@@ -24,6 +24,7 @@
 [ext_resource type="Material" uid="uid://l2a8l8kpukhn" path="res://Vefects/Wind VFX/VFX/Materials/M_VFX_URP_Wind_Flows_01_Unlit.tres" id="22_0odxb"]
 [ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="23_lswn8"]
 [ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="24_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="25_0odxb"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -1377,6 +1378,11 @@ fixed_fps = 0
 visibility_aabb = AABB(-235.69023, -222.28839, -245.51326, 465, 465, 465)
 process_material = SubResource("ShaderMaterial_cd976")
 draw_pass_1 = ExtResource("24_a6jrf")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=74725353]
+stream = ExtResource("25_0odxb")
+volume_db = -27.0
+autoplay = true
 
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]

@@ -16,6 +16,7 @@
 [ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="15_87lju"]
 [ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="16_a73mu"]
 [ext_resource type="FontFile" uid="uid://ch22k04io1wsn" path="res://Aresink.otf" id="16_xatgx"]
+[ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="17_87lju"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -562,6 +563,11 @@ fixed_fps = 0
 visibility_aabb = AABB(-235.69023, -222.28839, -245.51326, 465, 465, 465)
 process_material = SubResource("ShaderMaterial_cd976")
 draw_pass_1 = ExtResource("16_a73mu")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1713138923]
+stream = ExtResource("17_87lju")
+volume_db = -27.0
+autoplay = true
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
