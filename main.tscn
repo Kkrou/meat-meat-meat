@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cjibqe12ct4su"]
 
-[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://models/addons/terrain_3d/extras/shaders/M_ocean.tres" id="1_cegan"]
 [ext_resource type="PackedScene" uid="uid://sajcr155km6v" path="res://character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://r64b3vo0made" path="res://textures/meat/Meat_Raw_001_ambientOcclusion.jpg" id="3_7mycd"]
+[ext_resource type="Shader" uid="uid://crbsi4n8fu26j" path="res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader" id="3_82xsv"]
 [ext_resource type="Texture2D" uid="uid://dxgx3lex645k" path="res://textures/meat/Meat_Raw_001_roughness.jpg" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://c8ivi03p8vqod" path="res://models/fibre/fibre.blend" id="4_yaehf"]
 [ext_resource type="Texture2D" uid="uid://b3aakr7h00c42" path="res://textures/meat/Meat_Raw_001_normal.jpg" id="5_5vw27"]
@@ -68,6 +68,56 @@ roughness = -1.0
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_d13ii"]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ryguw")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_getpj")])
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m6kh4"]
+noise_type = 2
+frequency = 0.029
+fractal_type = 2
+fractal_octaves = 3
+fractal_gain = 0.195
+cellular_return_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i2r35"]
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_m6kh4")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_getpj"]
+render_priority = 0
+shader = ExtResource("3_82xsv")
+shader_parameter/sea_level = 5.000000819565997
+shader_parameter/water_color = Color(0.1058, 0.1568, 0.2117, 1)
+shader_parameter/visible_depth = 256.0
+shader_parameter/depth_curve = 0.1
+shader_parameter/shore_blend = 0.999999977648
+shader_parameter/refraction_strength = 0.02
+shader_parameter/time_scale = 8.0
+shader_parameter/height_scale = 3.0
+shader_parameter/ocean_scale = 2.0
+shader_parameter/fresnel_scale = 0.5
+shader_parameter/fresnel_power = 1.0
+shader_parameter/specular = 1.0
+shader_parameter/foam_enabled = true
+shader_parameter/foam_height = 1.350000064125
+shader_parameter/foam_top_intensity = 2.0
+shader_parameter/foam_distance = 3072.00014591674
+shader_parameter/foam_shore_enabled = true
+shader_parameter/foam_shore_intensity = 1.30000005849012
+shader_parameter/foam_noise_texture = SubResource("NoiseTexture2D_i2r35")
+shader_parameter/foam_noise_scale = 1.5
+shader_parameter/light_scattering_enabled = true
+shader_parameter/height_scattering = 6.000000285
+shader_parameter/height_threshold = 0.1
+shader_parameter/height_angle_threshold = 0.21
+shader_parameter/fersnel_scattering = 20.0
+shader_parameter/direct_scattering = 10.0
+shader_parameter/_mesh_size = 32.0
+shader_parameter/_subdiv = 1.0
+shader_parameter/_vertex_spacing = 4.0
+shader_parameter/_vertex_density = 0.25
+shader_parameter/_target_pos = Vector3(0, 0, 0)
+shader_parameter/_light_direction = Vector3(0, 0.76604444, 0.64278764)
+shader_parameter/_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_efxa6"]
 
@@ -144,7 +194,7 @@ density = 0.8
 albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
-size = Vector3(14.336481, 60, 30.995087)
+size = Vector3(14.336481, 54.776123, 30.995087)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kek77"]
 albedo_texture = ExtResource("2_lquwl")
@@ -220,6 +270,9 @@ uv1_scale = Vector3(15, 15, 15)
 material = SubResource("StandardMaterial3D_2cqfq")
 size = Vector3(15, 120, 15)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_82xsv"]
+size = Vector3(14.336, 54.776, 20)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
 size = Vector3(200, 1, 160)
 
@@ -255,7 +308,7 @@ material = SubResource("Terrain3DMaterial_82xsv")
 assets = SubResource("Terrain3DAssets_d13ii")
 collision_mode = 3
 displacement_sharpness = 0.5
-ocean_material = ExtResource("1_cegan")
+ocean_material = SubResource("ShaderMaterial_getpj")
 top_level = true
 metadata/_edit_lock_ = true
 
@@ -409,6 +462,12 @@ transform = Transform3D(24.697577, 2.2351742e-06, -3.8768113, -2.5690536, -18.72
 
 [node name="Intestines7" parent="Enviorment/organs" unique_id=1256127786 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(0.18520749, 2.6756256, -24.85572, 1.6198472, -24.805435, -2.658142, -24.946764, -1.5908042, -0.35713002, -88.7024, 109.60949, 15.59853)
+
+[node name="Intestines22" parent="Enviorment/organs" unique_id=349401059 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(-8.84252, 59.333817, -1.1436502, -58.857323, -8.620344, 7.8425317, 7.591145, 2.2776656, 59.474255, -62.085785, 42.557026, 8.540398)
+
+[node name="Intestines23" parent="Enviorment/organs" unique_id=462751146 instance=ExtResource("16_2cqfq")]
+transform = Transform3D(2.7360249, 59.934994, 0.5575644, 59.30073, -2.787982, 8.697685, 8.714187, 0.15445098, -59.36362, -64.60318, 39.369465, -10.998079)
 
 [node name="Intestines15" parent="Enviorment/organs" unique_id=1457184852 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(8.058888, -2.5757813, -23.52487, 1.5314944, -24.74261, 3.233763, -23.615845, -2.483546, -7.8181353, -98.17636, 94.56493, 15.936199)
@@ -607,11 +666,11 @@ mesh = SubResource("BoxMesh_h2yge")
 transform = Transform3D(-0.007016115, 0.9999753, 0, -0.9999753, -0.007016115, 0, 0, 0, 1, -34.096992, 46.818993, -2.9372787)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviorment/meat-palaces/palace2" unique_id=473089141]
-transform = Transform3D(0.9990761, 0.04297422, 0, -0.04297422, 0.9990761, 0, 0, 0, 1, -0.22455215, -5.4491158, 2.9726286)
-shape = SubResource("BoxShape3D_0xm2m")
+transform = Transform3D(0.9990761, 0.04297422, 0, -0.04297422, 0.9990761, 0, 0, 0, 1, -0.33678818, -8.058636, 2.9726286)
+shape = SubResource("BoxShape3D_82xsv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enviorment/meat-palaces/palace2" unique_id=299090184]
-transform = Transform3D(0.4999517, 0.015513093, 0, -0.0077840453, 0.9963711, 0, 0, 0, 1, -1.5010986, -5.4288177, 2.959879)
+transform = Transform3D(0.49995163, 0.015513092, 0, -0.0077840453, 0.9963712, 0, 0, 0, 1, -1.4669151, -10.29977, 2.959879)
 mesh = SubResource("BoxMesh_h2yge")
 
 [node name="palace3" type="StaticBody3D" parent="Enviorment/meat-palaces" unique_id=1279657989]
@@ -895,7 +954,7 @@ transform = Transform3D(0.9999901, 0, 0.0044680294, 0, 1, 0, -0.0044680294, 0, 0
 shape = SubResource("BoxShape3D_w48qg")
 
 [node name="FallingTrigger" type="Area3D" parent="." unique_id=1654683725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.598403, 55.9519, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.577925, 55.9519, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FallingTrigger" unique_id=1160106024]
 transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -0.5719576, -2.781044, -0.20308208)
@@ -950,6 +1009,12 @@ transform = Transform3D(1, 8.940697e-08, -7.450581e-09, 1.7881393e-07, 1, -5.587
 [node name="GPUParticlesCollisionBox3D" parent="Blood" index="2" unique_id=1078825852]
 transform = Transform3D(0.98615515, 0.16579536, -0.0032704994, -0.16582179, 0.98609304, -0.011245277, 0.0013605431, 0.01163178, 0.9999325, 2.4869766, -2.2219963, 0.19863892)
 
+[node name="Celing Blood PF" parent="." unique_id=1653894015 instance=ExtResource("19_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.66296, 5.818252, -4.31464)
+
+[node name="GPUParticles3D" parent="Celing Blood PF" index="0" unique_id=1146607161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635244)
+
 [node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404.3905, 0.25216985, -1.0387263)
 feet_head_y = -0.6
@@ -971,15 +1036,9 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805,
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
 fov = 70.0
 
-[node name="Celing Blood PF" parent="." unique_id=1653894015 instance=ExtResource("19_cegan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.66296, 5.818252, -4.31464)
-
-[node name="GPUParticles3D" parent="Celing Blood PF" index="0" unique_id=1146607161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.768982, -0.8355689, 3.6635244)
-
 [connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
 
 [editable path="Blood"]
-[editable path="CharacterBody3D"]
 [editable path="Celing Blood PF"]
+[editable path="CharacterBody3D"]
