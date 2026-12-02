@@ -1,7 +1,7 @@
 extends Area3D
 
-@onready var color_rect: ColorRect = $"../Bliss-endScreen"
-@onready var label: Label = $"../Bliss-endScreen/Bliss"
+@onready var color_rect: ColorRect = $"../../Bliss-endScreen"
+@onready var label: Label = $"../../Bliss-endScreen/Bliss"
 @onready var menu_scene_path: String = "res://main-menu.tscn"
 
 var triggered := false

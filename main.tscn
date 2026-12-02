@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://cjibqe12ct4su"]
 
-[ext_resource type="PackedScene" uid="uid://sajcr155km6v" path="res://character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ubn8f02gxqtm" path="res://textures/meat/packed_normal_roughness.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://qppcd60eij4g" path="res://textures/meat/Meat_Raw_001_basecolor.jpg" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://r64b3vo0made" path="res://textures/meat/Meat_Raw_001_ambientOcclusion.jpg" id="3_7mycd"]
@@ -24,8 +23,13 @@
 [ext_resource type="Material" uid="uid://l2a8l8kpukhn" path="res://Vefects/Wind VFX/VFX/Materials/M_VFX_URP_Wind_Flows_01_Unlit.tres" id="22_0odxb"]
 [ext_resource type="Shader" uid="uid://b1hx73ftwl03a" path="res://Vefects/Wind VFX/Shared/Shaders/SH_VFX_Particles_Shuriken.gdshader" id="23_lswn8"]
 [ext_resource type="ArrayMesh" uid="uid://cp575g7ks55qe" path="res://Vefects/Wind VFX/VFX/Meshes/SM_VFX_Wind_Flows_Souler_02.tres" id="24_a6jrf"]
+[ext_resource type="Script" uid="uid://clvwitntq4kfs" path="res://script/Player.gd" id="24_kq58d"]
 [ext_resource type="AudioStream" uid="uid://v2jy62keeraa" path="res://Vefects/Wind VFX/SFX/SFX_Vefects_Wind_VFX_Wind_Environmental_Loop_01.wav" id="25_0odxb"]
 [ext_resource type="Script" uid="uid://u3eohikdu34x" path="res://script/inGameMsg.gd" id="25_lswn8"]
+[ext_resource type="Script" uid="uid://g0pkq33m5p4d" path="res://audio-manager.gd" id="26_kq58d"]
+[ext_resource type="AudioStream" uid="uid://c40mjfwadpdoq" path="res://sfx/freesound_community-water-drops-26638.mp3" id="27_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://c1cfc8206njfd" path="res://sfx/freesound_community-very-loud-eviscerating-2-89000.mp3" id="29_seu75"]
+[ext_resource type="AudioStream" uid="uid://dd0gafw5twdef" path="res://sfx/soundreality-heartbeat-549797.mp3" id="30_htxhm"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -321,9 +325,6 @@ size = Vector3(15, 120, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_82xsv"]
 size = Vector3(14.336, 54.776, 20)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
-size = Vector3(200, 1, 160)
-
 [sub_resource type="LabelSettings" id="LabelSettings_yaehf"]
 font = ExtResource("14_vivmo")
 font_size = 250
@@ -336,9 +337,6 @@ shadow_offset = Vector2(2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w48qg"]
 size = Vector3(292.4229, 100, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
-size = Vector3(1, 7, 30)
 
 [sub_resource type="LabelSettings" id="LabelSettings_074og"]
 font = ExtResource("14_vivmo")
@@ -557,9 +555,6 @@ shader_parameter/curve_keys = PackedVector4Array(0, 1, -2, -2, 1, -1, -2, -2, 0,
 shader_parameter/gradient_keys = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0.2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/gradient_fixed_mask = 0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_a6jrf"]
-size = Vector3(1, 40, 100)
-
 [sub_resource type="LabelSettings" id="LabelSettings_lswn8"]
 font = ExtResource("14_vivmo")
 font_size = 66
@@ -568,6 +563,201 @@ outline_size = 6
 outline_color = Color(0, 1, 1, 1)
 shadow_size = 30
 shadow_color = Color(1, 1, 1, 0.7137255)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cy14o"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fj7yv"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="Shader" id="Shader_fj7yv"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
+uniform vec2 target_resolution = vec2(960.0, 540.0);
+uniform int range_per_color = 24;
+void fragment() {
+    // Pixelation
+    vec2 pixel_uv = floor(SCREEN_UV * target_resolution) / target_resolution;
+    // Sample pixelated screen
+    vec3 color = texture(screen_texture, pixel_uv).rgb;
+    // Color quantization
+    float r = round(color.r * float(range_per_color)) / float(range_per_color);
+    float g = round(color.g * float(range_per_color)) / float(range_per_color);
+    float b = round(color.b * float(range_per_color)) / float(range_per_color);
+    COLOR = vec4(r, g, b, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3sb7"]
+shader = SubResource("Shader_fj7yv")
+shader_parameter/target_resolution = Vector2(960, 540)
+shader_parameter/range_per_color = 12
+
+[sub_resource type="QuadMesh" id="QuadMesh_hdwr6"]
+size = Vector2(1920, 1080)
+center_offset = Vector3(960, 540, 0)
+
+[sub_resource type="Animation" id="Animation_iwpo4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-5.5879354e-09]
+}
+
+[sub_resource type="Animation" id="Animation_c7tqt"]
+resource_name = "claw_final"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.57, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.13962634, 0, 0.05235988), Vector3(-0.13962634, 0, 0.02443461), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vd578"]
+resource_name = "claw_left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.25, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.20943952, 0.34906584, 0.034906585), Vector3(-0.10471976, 0.2443461, 0.027925268), Vector3(-0.10471976, 0.2443461, 0.027925268), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Audio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_flesh_tear"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_fb3t6"]
+resource_name = "claw_right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.25, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.20943952, -0.34906584, -0.034906585), Vector3(-0.10471976, -0.2443461, -0.027925268), Vector3(-0.10471976, -0.2443461, -0.027925268), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Audio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_flesh_tear"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_nl27k"]
+resource_name = "falling"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:z")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-5.5879354e-09, 10.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c7tqt"]
+_data = {
+&"RESET": SubResource("Animation_iwpo4"),
+&"claw_final": SubResource("Animation_c7tqt"),
+&"claw_left": SubResource("Animation_vd578"),
+&"claw_right": SubResource("Animation_fb3t6"),
+&"falling": SubResource("Animation_nl27k")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kq58d"]
+size = Vector3(1, 5, 11.454712)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a6jrf"]
+size = Vector3(1, 40, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
+size = Vector3(1, 7, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
+size = Vector3(200, 1, 160)
 
 [node name="Main" type="Node3D" unique_id=976627802]
 
@@ -1179,14 +1369,6 @@ grow_vertical = 2
 text = "Crawl To The Hole"
 label_settings = ExtResource("7_272bh")
 
-[node name="Endtrigger" type="Area3D" parent="." unique_id=679198973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.197887, 0, 0)
-script = ExtResource("13_w48qg")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Endtrigger" unique_id=1094183976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
-shape = SubResource("BoxShape3D_2cqfq")
-
 [node name="Bliss-endScreen" type="ColorRect" parent="." unique_id=1819960605]
 visible = false
 anchors_preset = 15
@@ -1221,13 +1403,6 @@ shape = SubResource("BoxShape3D_w48qg")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="WorldBorders" unique_id=645314024]
 transform = Transform3D(0.9999901, 0, 0.0044680294, 0, 1, 0, -0.0044680294, 0, 0.9999901, -231.60094, 51.315872, 22.835264)
 shape = SubResource("BoxShape3D_w48qg")
-
-[node name="FallingTrigger" type="Area3D" parent="." unique_id=1654683725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.577925, 55.9519, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FallingTrigger" unique_id=1160106024]
-transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -0.5719576, -2.781044, -0.20308208)
-shape = SubResource("BoxShape3D_yaehf")
 
 [node name="Intro-Sequence" type="VBoxContainer" parent="." unique_id=1103951218 node_paths=PackedStringArray("player")]
 anchors_preset = 8
@@ -1411,37 +1586,9 @@ visibility_aabb = AABB(-235.69023, -222.28839, -245.51326, 465, 465, 465)
 process_material = SubResource("ShaderMaterial_cd976")
 draw_pass_1 = ExtResource("24_a6jrf")
 
-[node name="Trigger" type="Area3D" parent="." unique_id=1868068755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -346.09317, -0.14374161, -16.118303)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger" unique_id=1172708316]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
-shape = SubResource("BoxShape3D_a6jrf")
-
-[node name="Trigger2" type="Area3D" parent="." unique_id=1483577711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.33087, -1.9348431, -16.118303)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger2" unique_id=1778159680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.555176, 13.30525, 0)
-shape = SubResource("BoxShape3D_a6jrf")
-
-[node name="Trigger3" type="Area3D" parent="." unique_id=89403090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.56485, -0.28116798, -16.118303)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger3" unique_id=105933416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.483353, 36.265347, 0)
-shape = SubResource("BoxShape3D_a6jrf")
-
-[node name="Trigger4" type="Area3D" parent="." unique_id=1531419723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.81654, 62.51462, -1.7031393)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger4" unique_id=115281369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
-shape = SubResource("BoxShape3D_a6jrf")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18424456 node_paths=PackedStringArray("trigger_areas", "labels")]
 script = ExtResource("25_lswn8")
-trigger_areas = [NodePath("../Trigger"), NodePath("../Trigger2"), NodePath("../Trigger3"), NodePath("../Trigger4")]
+trigger_areas = [NodePath("../Triggers/Trigger"), NodePath("../Triggers/Trigger2"), NodePath("../Triggers/Trigger3"), NodePath("../Triggers/Trigger4")]
 labels = [NodePath("Why must I be alone?"), NodePath("Simply because i am different"), NodePath("How come i dont feel pain"), NodePath("Even though my body twitches and writhes"), NodePath("I dont want to join them"), NodePath("But its the only thing i can do"), NodePath("My mind is clear")]
 fade_duration = 1.0
 hold_duration = 3.0
@@ -1553,38 +1700,151 @@ grow_vertical = 0
 text = "\"My mind is clear\""
 label_settings = SubResource("LabelSettings_lswn8")
 
-[node name="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") instance=ExtResource("1_ig7tw")]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=658356461 node_paths=PackedStringArray("left_prompt_label", "right_prompt_label", "final_label", "claw_effect") groups=["player"]]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.0139621785, 0.9999025, -404, 0.25, -1.039)
-max_speed = 7.0
-accel = 9.0
-decel = 7.0
-feet_head_y = 0.3
-auto_start_for_testing = false
-drop_time = 0.18
-impact_dip = 0.06
-recover_time = 0.3
-final_drop_depth = 0.15
+wall_min_slide_angle = 0.17453292
+script = ExtResource("24_kq58d")
+max_speed = 8.0
+accel = 8.0
+decel = 2.0
+feet_head_y = 0.2
+impact_dip = 0.08
+recover_time = 0.4
 left_prompt_label = NodePath("../[Left Click]")
 right_prompt_label = NodePath("../[Right Click]")
 final_label = NodePath("../Reach The Hole")
 claw_effect = NodePath("../Blood/blood")
 
-[node name="Head" parent="CharacterBody3D" index="2" unique_id=228465702]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=358564963]
+visible = false
+mesh = SubResource("CapsuleMesh_cy14o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1434841412]
+shape = SubResource("ConvexPolygonShape3D_fj7yv")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=228465702]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.044799805, 0.9077693, -5.5879354e-09)
 
-[node name="Camera3D" parent="CharacterBody3D/Head" index="0" unique_id=708619513]
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=708619513]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.0005187988, -0.00730145, 8.6545944e-05)
+current = true
 fov = 70.0
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=74725353]
-stream = ExtResource("25_0odxb")
-volume_db = -27.0
-autoplay = true
+[node name="Hand" type="Node3D" parent="CharacterBody3D/Head/Camera3D" unique_id=1657694506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
 
-[connection signal="body_entered" from="Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
+[node name="RayCast3D" type="RayCast3D" parent="CharacterBody3D/Head/Camera3D" unique_id=1507698061]
+target_position = Vector3(0, 0, -4)
+collision_mask = 3
+debug_shape_custom_color = Color(0, 0, 1, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody3D/Head/Camera3D" unique_id=139131567]
+layer = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CharacterBody3D/Head/Camera3D/CanvasLayer" unique_id=715666741]
+material = SubResource("ShaderMaterial_f3sb7")
+mesh = SubResource("QuadMesh_hdwr6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D" unique_id=469370002]
+libraries/ = SubResource("AnimationLibrary_c7tqt")
+
+[node name="Audio" type="Node" parent="." unique_id=62879604 node_paths=PackedStringArray("cave_wind", "cave_blood_drops", "cave_heartbeat", "cave_crawling", "outside_wind", "outside_heartbeat", "outside_crawling", "flesh_tear")]
+script = ExtResource("26_kq58d")
+cave_wind = NodePath("CaveWind")
+cave_blood_drops = NodePath("CaveBloodDrops")
+cave_heartbeat = NodePath("CaveHeartbeat")
+cave_crawling = NodePath("CaveCrawling")
+outside_wind = NodePath("OutsideWind")
+outside_heartbeat = NodePath("OutsideHearbeat")
+outside_crawling = NodePath("OutsideCrawling")
+flesh_tear = NodePath("FleshTearing")
+
+[node name="CaveWind" type="AudioStreamPlayer" parent="Audio" unique_id=112659506]
+stream = ExtResource("25_0odxb")
+volume_db = -40.0
+bus = &"CaveSFX"
+
+[node name="CaveBloodDrops" type="AudioStreamPlayer" parent="Audio" unique_id=1410855161]
+stream = ExtResource("27_a6jrf")
+volume_db = -5.0
+bus = &"CaveSFX"
+
+[node name="CaveHeartbeat" type="AudioStreamPlayer" parent="Audio" unique_id=1948215657]
+stream = ExtResource("30_htxhm")
+volume_db = -10.0
+bus = &"CaveSFX"
+
+[node name="CaveCrawling" type="AudioStreamPlayer" parent="Audio" unique_id=1477800445]
+bus = &"CaveSFX"
+
+[node name="OutsideWind" type="AudioStreamPlayer" parent="Audio" unique_id=614940458]
+stream = ExtResource("25_0odxb")
+volume_db = -40.0
+
+[node name="OutsideHearbeat" type="AudioStreamPlayer" parent="Audio" unique_id=537396054]
+
+[node name="OutsideCrawling" type="AudioStreamPlayer" parent="Audio" unique_id=1511334018]
+
+[node name="FleshTearing" type="AudioStreamPlayer" parent="Audio" unique_id=1844768796]
+stream = ExtResource("29_seu75")
+volume_db = -10.0
+bus = &"CaveSFX"
+
+[node name="Triggers" type="Node" parent="." unique_id=458974319]
+
+[node name="Outside" type="Area3D" parent="Triggers" unique_id=426989917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -387.51987, 4.0382547, -9.072365)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Outside" unique_id=477073538]
+transform = Transform3D(0.9566612, 0, 0.29120314, 0, 1, 0, -0.29120314, 0, 0.9566612, 0.1984253, 0, 0.6518078)
+shape = SubResource("BoxShape3D_kq58d")
+
+[node name="Trigger" type="Area3D" parent="Triggers" unique_id=1868068755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -346.09317, -0.14374161, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Trigger" unique_id=1172708316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger2" type="Area3D" parent="Triggers" unique_id=1483577711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.33087, -1.9348431, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Trigger2" unique_id=1778159680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.555176, 13.30525, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger3" type="Area3D" parent="Triggers" unique_id=89403090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.56485, -0.28116798, -16.118303)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Trigger3" unique_id=105933416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.483353, 36.265347, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="Trigger4" type="Area3D" parent="Triggers" unique_id=1531419723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.81654, 62.51462, -1.7031393)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Trigger4" unique_id=115281369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5318742, 0)
+shape = SubResource("BoxShape3D_a6jrf")
+
+[node name="FallingTrigger" type="Area3D" parent="Triggers" unique_id=1654683725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.577925, 55.9519, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/FallingTrigger" unique_id=1160106024]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -0.5719576, -2.781044, -0.20308208)
+shape = SubResource("BoxShape3D_yaehf")
+
+[node name="Endtrigger" type="Area3D" parent="Triggers" unique_id=679198973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.197887, 0, 0)
+script = ExtResource("13_w48qg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Endtrigger" unique_id=1094183976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
+shape = SubResource("BoxShape3D_2cqfq")
+
+[connection signal="body_entered" from="Triggers/FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
+[connection signal="body_entered" from="Triggers/Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 
 [editable path="Blood"]
 [editable path="Celing Blood PF"]
 [editable path="VFX_Wind_Flows_01"]
-[editable path="CharacterBody3D"]

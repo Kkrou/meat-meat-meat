@@ -4,6 +4,7 @@ extends CharacterBody3D
 const SENSITIVITY = 0.001
 var gravity = 9.8
 
+var audio: AudioManager
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
@@ -32,7 +33,7 @@ var gravity = 9.8
 # --- CLAW ---
 @export_group("Claw")
 @export var feet_head_y: float = 0.3          # head height (local Y) at the 8th click
-@export var cycles: int = 4                   # 1 cycle = left click + right click
+@export var cycles: int = 4                   # 1 cycle = left click + right click (4 * 2 = 8 total)
 @export var lock_look_while_clawing := true   # also locks mouse look during the sequence
 @export var auto_start_for_testing := false   # starts the sequence on launch (testing only)
 
@@ -89,6 +90,7 @@ var base_fov := 75.0
 var fov_tween: Tween
 
 func _ready():
+	audio = get_tree().get_first_node_in_group("audio_manager") as AudioManager
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	standing_head_y = head.position.y
 	base_fov = camera.fov
@@ -102,7 +104,6 @@ func _ready():
 		final_label.visible = true
 		final_label.modulate.a = 0.0
 	_set_effect_emitting(false)
-	# remember where the effect starts (only its height is ever changed)
 	var fx := claw_effect as Node3D
 	if fx:
 		effect_base_y = fx.global_position.y
@@ -110,15 +111,11 @@ func _ready():
 		start_claw_sequence()
 
 func _process(delta):
-	# Lowers the effect (vertically only) by a fraction of the head's drop
 	var fx := claw_effect as Node3D
 	if fx:
 		var drop = standing_head_y - head.position.y
 		fx.global_position.y = effect_base_y - drop * effect_follow_factor
 
-	# Heavy look: the view eases toward the mouse targets.
-	# While locked (claw sequence, falling) the tweens/animations own the view,
-	# so we just keep the targets in sync and stay out of the way.
 	if movement_locked:
 		_sync_look()
 	else:
@@ -126,9 +123,6 @@ func _process(delta):
 		head.rotation.y = lerp_angle(head.rotation.y, target_yaw, k_look)
 		camera.rotation.x = lerpf(camera.rotation.x, target_pitch, k_look)
 
-	# Heavy camera: dip on each surge, sideways drag, roll, plus the slow
-	# "ooze back up" after stopping or landing. Only camera position/roll are
-	# touched, so the Head height used by the claw sequence is never affected.
 	body_offset = lerpf(body_offset, 0.0, 1.0 - exp(-settle_speed * delta))
 	var phase = lurch_t * TAU
 	var target_origin = Vector3(
@@ -140,7 +134,6 @@ func _process(delta):
 	camera.transform.origin = camera.transform.origin.lerp(target_origin, k_cam)
 	camera.rotation.z = lerpf(camera.rotation.z, target_roll, k_cam)
 
-# Sharp surge, long low trough (0..1)
 func _lurch_pulse() -> float:
 	return pow(sin(lurch_t * TAU) * 0.5 + 0.5, 3.0)
 
@@ -148,11 +141,9 @@ func _sync_look():
 	target_yaw = head.rotation.y
 	target_pitch = camera.rotation.x
 
-# Lock the player manually (the intro script calls this)
 func lock_movement():
 	movement_locked = true
 
-# Called by the intro when the last label has faded out
 func start_claw_sequence():
 	if claw_state != ClawState.NONE:
 		return
@@ -161,12 +152,10 @@ func start_claw_sequence():
 	steps_done = 0
 	expect_left = true
 	movement_locked = true
-	_show_prompt(true)   # [Left Click] fades in
+	_show_prompt(true)
 	claw_state = ClawState.WAITING_INPUT
 
 # --- BLOOD EFFECT ---
-# Returns the "main" particle nodes inside the effect (sub-emitters are excluded:
-# they are driven by the main particles' collisions and are never touched here).
 func _get_main_particles() -> Array:
 	var all: Array = []
 	if claw_effect == null:
@@ -193,7 +182,9 @@ func _set_effect_emitting(on: bool):
 	for p in _get_main_particles():
 		p.emitting = on
 
-# Longest particle lifetime among the main emitters (in real seconds)
+func _on_effect_timer_timeout() -> void:
+	_set_effect_emitting(false)
+
 func _effect_lifetime() -> float:
 	var longest := 0.0
 	for p in _get_main_particles():
@@ -201,7 +192,6 @@ func _effect_lifetime() -> float:
 	return longest
 
 # --- PROMPTS ---
-# true = show [Left Click], false = show [Right Click]; the other one fades out
 func _show_prompt(left: bool):
 	_fade_label(left_prompt_label, 1.0 if left else 0.0)
 	_fade_label(right_prompt_label, 0.0 if left else 1.0)
@@ -223,37 +213,37 @@ func _fade_label(label: Label, target_alpha: float):
 
 # --- CLAW STEP ---
 func _do_claw_step(anim_name: String):
-	claw_state = ClawState.ANIMATING   # inputs are ignored from here
-	_hide_prompt()                     # prompt fades out as the animation starts
+	var total_steps = cycles * 2
+	if steps_done >= total_steps:
+		return
+
+	claw_state = ClawState.ANIMATING
 	steps_done += 1
 	expect_left = not expect_left
-	var target_y = standing_head_y - step_height * steps_done
+	_hide_prompt()
+
+	var target_y = feet_head_y if steps_done >= total_steps else standing_head_y - step_height * steps_done
 	var anim_length = anim_player.get_animation(anim_name).length
 	anim_player.play(anim_name)
 
-	# blood starts on the click...
 	_set_effect_emitting(true)
 	if finish_effect_with_animation:
-		# ...and stops spawning one particle lifetime before the animation ends
-		# (but never sooner than effect_min_emit_time), so the last particles
-		# finish falling together with the animation
 		var stop_after = max(anim_length - _effect_lifetime(), effect_min_emit_time)
-		get_tree().create_timer(stop_after).timeout.connect(_set_effect_emitting.bind(false))
+		get_tree().create_timer(stop_after).timeout.connect(_on_effect_timer_timeout)
 
-	# energetic fall: accelerates down, then bounces onto the target
 	var tween = create_tween()
 	tween.tween_property(head, "position:y", target_y - impact_dip, drop_time)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_property(head, "position:y", target_y, recover_time)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await anim_player.animation_finished
-	_set_effect_emitting(false)        # safety: make sure spawning is off (nothing is cleared)
+	_set_effect_emitting(false)
 	head.position.y = target_y
-	if steps_done >= cycles * 2:
-		# last click: final collapse, then control returns to the player
+
+	if steps_done >= total_steps:
 		await _final_collapse()
 		claw_state = ClawState.DONE
-		_sync_look()                   # so the eased look doesn't snap when control returns
+		_sync_look()
 		movement_locked = false
 		if final_label:
 			if final_label_tween and final_label_tween.is_valid():
@@ -264,7 +254,6 @@ func _do_claw_step(anim_name: String):
 				final_label_tween.tween_interval(final_label_hold_time)
 				final_label_tween.tween_property(final_label, "modulate:a", 0.0, final_label_fade_out_time)
 	else:
-		# next prompt fades in once the animation is over
 		_show_prompt(expect_left)
 		claw_state = ClawState.WAITING_INPUT
 
@@ -276,7 +265,6 @@ func _final_collapse():
 	var start_fov = camera.fov
 	anim_player.play("claw_final")
 
-	# head height: heavy fall, pause, slow rise
 	var tween = create_tween()
 	tween.tween_property(head, "position:y", low_y, final_drop_time)\
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
@@ -284,7 +272,6 @@ func _final_collapse():
 	tween.tween_property(head, "position:y", rest_y, final_rise_time)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-	# view pitches down with the fall, then recovers slowly
 	var pitch_tween = create_tween()
 	pitch_tween.tween_property(camera, "rotation:x", dive_pitch, final_drop_time)\
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
@@ -292,14 +279,12 @@ func _final_collapse():
 	pitch_tween.tween_property(camera, "rotation:x", start_pitch, final_rise_time)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-	# FOV widens during the fall, settles after impact
 	var fov_kick_tween = create_tween()
 	fov_kick_tween.tween_property(camera, "fov", start_fov + final_fov_kick, final_drop_time)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	fov_kick_tween.tween_property(camera, "fov", start_fov, 0.6)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-	# shake right at impact, fading out
 	var shake_tween = create_tween()
 	shake_tween.tween_interval(final_drop_time)
 	var shakes = 6
@@ -318,7 +303,6 @@ func _final_collapse():
 	camera.v_offset = 0.0
 
 func _unhandled_input(event):
-	# Claw sequence input: left click, then right click, alternating
 	if claw_state == ClawState.WAITING_INPUT and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if event.is_action_pressed("claw_left") and expect_left:
 			_do_claw_step("claw_left")
@@ -326,35 +310,29 @@ func _unhandled_input(event):
 		elif event.is_action_pressed("claw_right") and not expect_left:
 			_do_claw_step("claw_right")
 			return
-	# ESC: release / recapture the mouse
 	if event.is_action_pressed("ui_cancel"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	# Mouse look
 	if event is InputEventMouseMotion:
 		if movement_locked:
 			if lock_look_while_clawing:
 				return
-			# look allowed while locked: apply directly (no easing)
 			head.rotate_y(-event.relative.x * SENSITIVITY)
 			camera.rotate_x(-event.relative.y * SENSITIVITY)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
 			return
-		# heavy look: only move the targets, _process eases the view toward them
 		var sens = SENSITIVITY * lerpf(1.0, look_sens_moving_mult, speed_ratio)
 		target_yaw -= event.relative.x * sens
 		target_pitch = clampf(target_pitch - event.relative.y * sens, deg_to_rad(-40), deg_to_rad(60))
 
 func _physics_process(delta):
-	# Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
 	var moving := false
 	if movement_locked:
-		# movement stopped during the intro, the claw sequence and the fall
 		velocity.x = 0.0
 		velocity.z = 0.0
 	else:
@@ -362,26 +340,22 @@ func _physics_process(delta):
 		var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		moving = direction != Vector3.ZERO
 
-		# Lurch: speed surges in pulses instead of staying constant
 		var target := Vector3.ZERO
 		if moving:
 			lurch_t += delta * lurch_rate
 			var surge = lerpf(lurch_min_speed, 1.0, _lurch_pulse())
 			target = direction * max_speed * surge
 
-		# Slow acceleration / slow deceleration = weight
 		var rate = accel if moving else decel
 		velocity.x = move_toward(velocity.x, target.x, rate * delta)
 		velocity.z = move_toward(velocity.z, target.z, rate * delta)
 
-		# Sink slightly when you stop, then ooze back up
 		if was_moving and not moving and speed_ratio > 0.3:
 			body_offset = minf(body_offset, -stop_sink)
 
 	var fall_speed = velocity.y
 	move_and_slide()
 
-	# Landing: heavy thud
 	if is_on_floor() and not was_on_floor and fall_speed < -3.0 and not movement_locked:
 		_land(-fall_speed)
 	was_on_floor = is_on_floor()
