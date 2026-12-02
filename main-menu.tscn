@@ -33,7 +33,7 @@ _shader_parameters = {
 &"region_blend": null
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_getpj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87lju"]
 transparency = 4
 cull_mode = 2
 vertex_color_use_as_albedo = true
@@ -44,11 +44,11 @@ distance_fade_min_distance = 128.0
 distance_fade_max_distance = 96.0
 metadata/terrain3d_generated_material = true
 
-[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ryguw"]
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_a73mu"]
 generated_type = 1
 height_offset = 0.5
 density = 10.0
-material_override = SubResource("StandardMaterial3D_getpj")
+material_override = SubResource("StandardMaterial3D_87lju")
 last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
@@ -63,7 +63,7 @@ ao_light_affect = 1.0
 roughness = -1.0
 
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_d13ii"]
-mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ryguw")])
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_a73mu")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_getpj")])
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_m6kh4"]
@@ -414,7 +414,6 @@ collision_mode = 3
 displacement_sharpness = 0.5
 ocean_material = SubResource("ShaderMaterial_getpj")
 top_level = true
-metadata/_edit_lock_ = true
 
 [node name="Enviorment" type="Node" parent="." unique_id=1013091573]
 
