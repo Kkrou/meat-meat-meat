@@ -28,8 +28,10 @@
 [ext_resource type="Script" uid="uid://u3eohikdu34x" path="res://script/inGameMsg.gd" id="25_lswn8"]
 [ext_resource type="Script" uid="uid://g0pkq33m5p4d" path="res://audio-manager.gd" id="26_kq58d"]
 [ext_resource type="AudioStream" uid="uid://c40mjfwadpdoq" path="res://sfx/freesound_community-water-drops-26638.mp3" id="27_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://d1qd3ckyjkbpm" path="res://sfx/crawling-sound.wav" id="29_htxhm"]
 [ext_resource type="AudioStream" uid="uid://c1cfc8206njfd" path="res://sfx/freesound_community-very-loud-eviscerating-2-89000.mp3" id="29_seu75"]
 [ext_resource type="AudioStream" uid="uid://dd0gafw5twdef" path="res://sfx/soundreality-heartbeat-549797.mp3" id="30_htxhm"]
+[ext_resource type="Script" uid="uid://b4mlrmjqsvsab" path="res://outside.gd" id="30_seu75"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -1705,11 +1707,10 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.9999024, -0.013962179, 0, 0.013962
 wall_min_slide_angle = 0.17453292
 script = ExtResource("24_kq58d")
 max_speed = 8.0
-accel = 8.0
+accel = 6.0
 decel = 2.0
-feet_head_y = 0.2
-impact_dip = 0.08
-recover_time = 0.4
+feet_head_y = 0.15
+final_rise_time = 2.5
 left_prompt_label = NodePath("../[Left Click]")
 right_prompt_label = NodePath("../[Right Click]")
 final_label = NodePath("../Reach The Hole")
@@ -1775,6 +1776,8 @@ volume_db = -10.0
 bus = &"CaveSFX"
 
 [node name="CaveCrawling" type="AudioStreamPlayer" parent="Audio" unique_id=1477800445]
+stream = ExtResource("29_htxhm")
+volume_db = -20.0
 bus = &"CaveSFX"
 
 [node name="OutsideWind" type="AudioStreamPlayer" parent="Audio" unique_id=614940458]
@@ -1784,6 +1787,8 @@ volume_db = -40.0
 [node name="OutsideHearbeat" type="AudioStreamPlayer" parent="Audio" unique_id=537396054]
 
 [node name="OutsideCrawling" type="AudioStreamPlayer" parent="Audio" unique_id=1511334018]
+stream = ExtResource("29_htxhm")
+volume_db = -20.0
 
 [node name="FleshTearing" type="AudioStreamPlayer" parent="Audio" unique_id=1844768796]
 stream = ExtResource("29_seu75")
@@ -1793,7 +1798,8 @@ bus = &"CaveSFX"
 [node name="Triggers" type="Node" parent="." unique_id=458974319]
 
 [node name="Outside" type="Area3D" parent="Triggers" unique_id=426989917]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -387.51987, 4.0382547, -9.072365)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -390.78973, 2.3370867, -9.072365)
+script = ExtResource("30_seu75")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Outside" unique_id=477073538]
 transform = Transform3D(0.9566612, 0, 0.29120314, 0, 1, 0, -0.29120314, 0, 0.9566612, 0.1984253, 0, 0.6518078)

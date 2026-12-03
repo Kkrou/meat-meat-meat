@@ -5,7 +5,6 @@ enum Zone { CAVE, OUTSIDE }
 
 const CAVE_BUS := &"CaveSFX"
 const MASTER_BUS := &"Master"
-const SILENT_DB := -80.0
 
 @export_group("Cave players")
 @export var cave_wind: AudioStreamPlayer
@@ -20,15 +19,27 @@ const SILENT_DB := -80.0
 @export var flesh_tear: AudioStreamPlayer
 @export_group("")
 @export var start_fade := 1.0
+@export_group("Pitch variation")
+@export_range(0.0, 0.5) var flesh_tear_pitch_variation := 0.1   # 0.1 = ±10%
+@export_range(0.0, 0.5) var crawl_pitch_variation := 0.1
+@export_group("")
 
-var _layers: Array[Dictionary] = []
+
+# One looping player: its zone, its target loudness there, and whether it needs crawling
+class Layer:
+	var player: AudioStreamPlayer
+	var zone: int
+	var volume: float   # linear, taken from the Inspector
+	var gated: bool     # true = only audible while crawling
+
+
+var _layers: Array[Layer] = []
 var _zone: int = Zone.CAVE
 var _crawling := false
 var _tween: Tween
 
 
 func _enter_tree() -> void:
-	# Joins the group before any other node's _ready runs
 	add_to_group("audio_manager")
 
 
@@ -45,29 +56,31 @@ func _ready() -> void:
 
 # --- Public API ---
 static func trigger_flesh_tear(tree: SceneTree = null) -> void:
-	var active_tree := tree
-	if active_tree == null and Engine.get_main_loop() is SceneTree:
-		active_tree = Engine.get_main_loop() as SceneTree
-	if active_tree == null:
-		push_warning("AudioManager: no SceneTree available for trigger_flesh_tear()")
-		return
-	var manager := active_tree.get_first_node_in_group("audio_manager") as AudioManager
-	if manager == null:
-		push_warning("AudioManager: no node in group 'audio_manager' found")
-		return
-	manager.play_flesh_tear()
+	tree = tree if tree else Engine.get_main_loop() as SceneTree
+	var manager := tree.get_first_node_in_group("audio_manager") as AudioManager
+	if manager:
+		manager.play_flesh_tear()
 
 
 func set_zone(zone: int, fade := 3.0) -> void:
 	_zone = zone
 	_apply(fade)
 
-
 func set_crawling(active: bool, fade := 0.3) -> void:
 	if active == _crawling:
 		return
 	_crawling = active
+	if active:
+		_randomize_crawl_pitch()
 	_apply(fade)
+
+
+func _randomize_crawl_pitch() -> void:
+	var pitch := 1.0 + randf_range(-crawl_pitch_variation, crawl_pitch_variation)
+	# Both zone players get the same pitch, so the cave/outside crossfade never shifts pitch
+	for p in [cave_crawling, outside_crawling]:
+		if p:
+			p.pitch_scale = pitch
 
 
 func stop_all(fade := 1.0) -> void:
@@ -75,13 +88,12 @@ func stop_all(fade := 1.0) -> void:
 	_zone = -1   # matches no zone, so everything fades out
 	_apply(fade)
 
-
 func play_flesh_tear() -> void:
 	if flesh_tear == null:
 		push_warning("AudioManager: flesh_tear player is not assigned")
 		return
 	flesh_tear.bus = CAVE_BUS if _zone == Zone.CAVE else MASTER_BUS
-	flesh_tear.pitch_scale = randf_range(0.95, 1.05)
+	flesh_tear.pitch_scale = 1.0 + randf_range(-flesh_tear_pitch_variation, flesh_tear_pitch_variation)
 	flesh_tear.play()
 
 
@@ -90,18 +102,19 @@ func _register(zone: int, player: AudioStreamPlayer, gated := false) -> void:
 	if player == null:
 		push_warning("AudioManager: a player is not assigned in the Inspector")
 		return
-	# The volume you set in the Inspector becomes this layer's target volume
-	_layers.append({"zone": zone, "player": player, "db": player.volume_db, "gated": gated})
-	player.stop()
-	player.volume_db = SILENT_DB
+	var layer := Layer.new()
+	layer.player = player
+	layer.zone = zone
+	layer.gated = gated
+	layer.volume = player.volume_linear   # the Inspector volume is the target
+	_layers.append(layer)
+	player.volume_linear = 0.0            # start silent...
+	player.play()                         # ...but looping, so twins stay in sync
 
 
-func _target_db(layer: Dictionary) -> float:
-	if layer.zone != _zone:
-		return SILENT_DB
-	if layer.gated and not _crawling:
-		return SILENT_DB
-	return layer.db
+func _target(layer: Layer) -> float:
+	var active := layer.zone == _zone and (_crawling or not layer.gated)
+	return layer.volume if active else 0.0
 
 
 func _apply(fade: float) -> void:
@@ -109,29 +122,4 @@ func _apply(fade: float) -> void:
 		_tween.kill()
 	_tween = create_tween().set_parallel(true)
 	for layer in _layers:
-		var p: AudioStreamPlayer = layer.player
-		var target: float = _target_db(layer)
-		if target > SILENT_DB and not p.playing:
-			p.play(_synced_position(p))
-		var from := db_to_linear(p.volume_db) if p.volume_db > SILENT_DB else 0.0
-		var to := db_to_linear(target) if target > SILENT_DB else 0.0
-		_tween.tween_method(
-			func(v: float): p.volume_db = linear_to_db(v) if v > 0.0001 else SILENT_DB,
-			from, to, fade)
-	_tween.chain().tween_callback(_stop_silent)
-
-
-# Start where the twin player (same stream, other bus) currently is, so loops stay continuous
-func _synced_position(player: AudioStreamPlayer) -> float:
-	for layer in _layers:
-		var other: AudioStreamPlayer = layer.player
-		if other != player and other.playing and other.stream == player.stream:
-			return other.get_playback_position()
-	return 0.0
-
-
-func _stop_silent() -> void:
-	for layer in _layers:
-		var p: AudioStreamPlayer = layer.player
-		if p.volume_db <= SILENT_DB + 0.1:
-			p.stop()
+		_tween.tween_property(layer.player, "volume_linear", _target(layer), fade)

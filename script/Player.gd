@@ -176,6 +176,7 @@ func _get_main_particles() -> Array:
 	for p in all:
 		if not (p in sub_emitters):
 			main.append(p)
+			
 	return main
 
 func _set_effect_emitting(on: bool):
@@ -361,6 +362,8 @@ func _physics_process(delta):
 	was_on_floor = is_on_floor()
 	was_moving = moving
 	speed_ratio = clampf(Vector2(velocity.x, velocity.z).length() / max_speed, 0.0, 1.0)
+	if audio:
+		audio.set_crawling(moving)
 
 func _land(impact_speed: float):
 	body_offset = -minf(impact_speed * landing_sink_per_speed, max_landing_sink)
