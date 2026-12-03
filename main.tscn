@@ -1724,7 +1724,8 @@ script = ExtResource("24_kq58d")
 max_speed = 8.0
 accel = 6.0
 decel = 2.0
-feet_head_y = 0.15
+feet_head_y = 0.1
+drop_time = 0.22
 impact_dip = 0.2
 final_rise_time = 2.5
 left_prompt_label = NodePath("../[Left Click]")
@@ -1776,6 +1777,8 @@ outside_heartbeat = NodePath("OutsideHearbeat")
 outside_crawling = NodePath("OutsideCrawling")
 flesh_tear = NodePath("FleshTearing")
 final_dip = NodePath("impact")
+flesh_tear_pitch_variation = 0.5
+crawl_pitch_variation = 0.5
 
 [node name="CaveWind" type="AudioStreamPlayer" parent="Audio" unique_id=112659506]
 stream = ExtResource("25_0odxb")
@@ -1872,6 +1875,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47.968147, 0)
 shape = SubResource("BoxShape3D_2cqfq")
 
 [connection signal="body_entered" from="Triggers/FallingTrigger" to="CharacterBody3D" method="_on_falling_trigger_body_entered"]
+[connection signal="body_entered" from="Triggers/FallingTrigger" to="Audio" method="_on_falling_trigger_body_entered"]
 [connection signal="body_entered" from="Triggers/Endtrigger" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 
 [editable path="Blood"]
