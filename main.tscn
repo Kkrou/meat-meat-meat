@@ -32,6 +32,7 @@
 [ext_resource type="AudioStream" uid="uid://c1cfc8206njfd" path="res://sfx/freesound_community-very-loud-eviscerating-2-89000.mp3" id="29_seu75"]
 [ext_resource type="AudioStream" uid="uid://dd0gafw5twdef" path="res://sfx/soundreality-heartbeat-549797.mp3" id="30_htxhm"]
 [ext_resource type="Script" uid="uid://b4mlrmjqsvsab" path="res://outside.gd" id="30_seu75"]
+[ext_resource type="AudioStream" uid="uid://sxwb04hj6cg7" path="res://sfx/u_xjrmmgxfru-hit-flesh-03-266308.mp3" id="31_jq2sk"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_82xsv"]
 _shader_parameters = {
@@ -652,6 +653,20 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(-0.13962634, 0, 0.05235988), Vector3(-0.13962634, 0, 0.02443461), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Audio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.22),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_final_dip"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_vd578"]
@@ -1710,6 +1725,7 @@ max_speed = 8.0
 accel = 6.0
 decel = 2.0
 feet_head_y = 0.15
+impact_dip = 0.2
 final_rise_time = 2.5
 left_prompt_label = NodePath("../[Left Click]")
 right_prompt_label = NodePath("../[Right Click]")
@@ -1749,7 +1765,7 @@ mesh = SubResource("QuadMesh_hdwr6")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D" unique_id=469370002]
 libraries/ = SubResource("AnimationLibrary_c7tqt")
 
-[node name="Audio" type="Node" parent="." unique_id=62879604 node_paths=PackedStringArray("cave_wind", "cave_blood_drops", "cave_heartbeat", "cave_crawling", "outside_wind", "outside_heartbeat", "outside_crawling", "flesh_tear")]
+[node name="Audio" type="Node" parent="." unique_id=62879604 node_paths=PackedStringArray("cave_wind", "cave_blood_drops", "cave_heartbeat", "cave_crawling", "outside_wind", "outside_heartbeat", "outside_crawling", "flesh_tear", "final_dip")]
 script = ExtResource("26_kq58d")
 cave_wind = NodePath("CaveWind")
 cave_blood_drops = NodePath("CaveBloodDrops")
@@ -1759,6 +1775,7 @@ outside_wind = NodePath("OutsideWind")
 outside_heartbeat = NodePath("OutsideHearbeat")
 outside_crawling = NodePath("OutsideCrawling")
 flesh_tear = NodePath("FleshTearing")
+final_dip = NodePath("impact")
 
 [node name="CaveWind" type="AudioStreamPlayer" parent="Audio" unique_id=112659506]
 stream = ExtResource("25_0odxb")
@@ -1793,6 +1810,12 @@ volume_db = -20.0
 [node name="FleshTearing" type="AudioStreamPlayer" parent="Audio" unique_id=1844768796]
 stream = ExtResource("29_seu75")
 volume_db = -10.0
+bus = &"CaveSFX"
+
+[node name="impact" type="AudioStreamPlayer" parent="Audio" unique_id=1334267751]
+stream = ExtResource("31_jq2sk")
+volume_db = 5.0
+pitch_scale = 0.3
 bus = &"CaveSFX"
 
 [node name="Triggers" type="Node" parent="." unique_id=458974319]

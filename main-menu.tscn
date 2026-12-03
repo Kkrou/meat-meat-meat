@@ -414,6 +414,7 @@ collision_mode = 3
 displacement_sharpness = 0.5
 ocean_material = SubResource("ShaderMaterial_getpj")
 top_level = true
+metadata/_edit_lock_ = true
 
 [node name="Enviorment" type="Node" parent="." unique_id=1013091573]
 

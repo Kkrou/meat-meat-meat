@@ -17,6 +17,7 @@ const MASTER_BUS := &"Master"
 @export var outside_crawling: AudioStreamPlayer
 @export_group("One-shots")
 @export var flesh_tear: AudioStreamPlayer
+@export var final_dip: AudioStreamPlayer
 @export_group("")
 @export var start_fade := 1.0
 @export_group("Pitch variation")
@@ -95,6 +96,13 @@ func play_flesh_tear() -> void:
 	flesh_tear.bus = CAVE_BUS if _zone == Zone.CAVE else MASTER_BUS
 	flesh_tear.pitch_scale = 1.0 + randf_range(-flesh_tear_pitch_variation, flesh_tear_pitch_variation)
 	flesh_tear.play()
+	
+func play_final_dip() -> void:
+	if final_dip == null:
+		push_warning("AudioManager: final_dip player is not assigned")
+		return
+	final_dip.bus = CAVE_BUS if _zone == Zone.CAVE else MASTER_BUS
+	final_dip.play()
 
 
 # --- Internals ---
